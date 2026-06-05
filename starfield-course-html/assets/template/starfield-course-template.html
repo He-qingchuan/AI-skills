@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第1课时 HTML 幻灯片试做</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg: #06090d;
+      --text: #effff9;
+      --muted: rgba(222, 247, 240, 0.72);
+      --faint: rgba(222, 247, 240, 0.42);
+      --green: #00e5a0;
+      --cyan: #48d9ef;
+      --amber: #ffd166;
+      --rose: #ff6b8a;
+      --glass: rgba(4, 10, 13, 0.14);
+      --glass-strong: rgba(4, 10, 13, 0.22);
+      --line: rgba(127, 255, 214, 0.26);
+      --shadow: 0 22px 70px rgba(0, 0, 0, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "LXGW WenKai Screen", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    .background-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .shade {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      display: none;
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .deck {
+      width: min(100vw - 48px, calc((100vh - 48px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    .brand-logo {
+      position: absolute;
+      top: 26px;
+      right: 34px;
+      z-index: 30;
+      width: min(168px, 13vw);
+      min-width: 118px;
+      padding: 8px 10px;
+      border: 1px solid rgba(127, 255, 214, 0.16);
+      border-radius: 8px;
+      background: rgba(4, 10, 13, 0.12);
+      backdrop-filter: blur(5px) saturate(1.04);
+      box-shadow: 0 0 22px rgba(0, 229, 160, 0.10);
+      pointer-events: none;
+      animation: logoFloat 6.8s ease-in-out infinite, logoBreath 3.8s ease-in-out infinite;
+    }
+
+    .brand-logo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      opacity: 0.82;
+      filter: drop-shadow(0 0 8px rgba(239, 255, 249, 0.18));
+    }
+
+    html[data-export-mode="1"] *,
+    html[data-export-mode="1"] *::before,
+    html[data-export-mode="1"] *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      38% { transform: translate3d(4px, -5px, 0); }
+      72% { transform: translate3d(-3px, 4px, 0); }
+    }
+
+    @keyframes logoBreath {
+      0%, 100% {
+        opacity: 0.72;
+        border-color: rgba(127, 255, 214, 0.12);
+        box-shadow: 0 0 18px rgba(0, 229, 160, 0.08);
+      }
+      50% {
+        opacity: 0.96;
+        border-color: rgba(127, 255, 214, 0.26);
+        box-shadow: 0 0 28px rgba(72, 217, 239, 0.16);
+      }
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 56px 68px 72px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 22px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(34px, 0, 0) scale(0.985);
+      transition: opacity 520ms ease, transform 640ms cubic-bezier(.16, 1, .3, 1), visibility 520ms;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) scale(1);
+    }
+
+    .slide.active .reveal {
+      animation: revealUp 720ms cubic-bezier(.16, 1, .3, 1) both;
+      animation-delay: var(--delay, 0ms);
+    }
+
+    @keyframes revealUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+        filter: blur(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      letter-spacing: 0.13em;
+      color: var(--green);
+      font-size: 12px;
+      text-transform: uppercase;
+      text-shadow: 0 0 22px rgba(0, 229, 160, 0.32);
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      font-weight: 900;
+      letter-spacing: 0;
+      line-height: 1.06;
+      text-shadow: 0 10px 42px rgba(0, 0, 0, 0.52), 0 0 34px rgba(0, 229, 160, 0.12);
+    }
+
+    h1 {
+      max-width: 980px;
+      font-size: clamp(48px, 5.2vw, 82px);
+    }
+
+    h2 {
+      font-size: clamp(34px, 3.6vw, 54px);
+    }
+
+    .accent-text {
+      color: var(--green);
+      text-shadow: 0 0 24px rgba(0, 229, 160, 0.30);
+    }
+
+    .ink-cyan {
+      color: var(--cyan);
+      text-shadow: 0 0 22px rgba(72, 217, 239, 0.28);
+    }
+
+    .ink-amber {
+      color: var(--amber);
+      text-shadow: 0 0 20px rgba(255, 209, 102, 0.22);
+    }
+
+    .ink-rose {
+      color: var(--rose);
+      text-shadow: 0 0 20px rgba(255, 107, 138, 0.20);
+    }
+
+    .gradient-word {
+      color: transparent;
+      background: linear-gradient(90deg, var(--green), var(--cyan) 56%, var(--amber));
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow: none;
+    }
+
+    .body {
+      display: grid;
+      gap: 18px;
+      align-content: center;
+    }
+
+    .hero-grid {
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .statement {
+      font-size: clamp(25px, 2.35vw, 38px);
+      line-height: 1.35;
+      max-width: 760px;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.56);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .focusable {
+      position: relative;
+      transition:
+        opacity 420ms ease,
+        filter 420ms ease,
+        transform 520ms cubic-bezier(.16, 1, .3, 1),
+        border-color 420ms ease,
+        box-shadow 420ms ease,
+        color 420ms ease;
+      will-change: transform, filter, opacity;
+    }
+
+    header.focusable,
+    .statement.focusable {
+      display: inline-block;
+      width: fit-content;
+      max-width: min(100%, 980px);
+      padding: 0 0 8px;
+    }
+
+    .focus-idle {
+      opacity: 0.62;
+      filter: saturate(0.72);
+    }
+
+    .focus-passed {
+      opacity: 0.82;
+      filter: saturate(0.92);
+    }
+
+    .focus-active {
+      opacity: 1;
+      filter: saturate(1.18);
+      border-color: rgba(0, 229, 160, 0.62) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        0 0 0 1px rgba(0, 229, 160, 0.16),
+        0 0 34px rgba(0, 229, 160, 0.26) !important;
+      animation: focusBreath 2.6s ease-in-out infinite;
+    }
+
+    header.focus-active,
+    .statement.focus-active {
+      border-color: transparent !important;
+      box-shadow: none !important;
+      animation: textAura 2.4s ease-in-out infinite;
+    }
+
+    header.focus-line.focus-active::after,
+    .statement.focus-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--green), var(--cyan), transparent);
+      box-shadow: 0 0 24px rgba(0, 229, 160, 0.42);
+    }
+
+    header.focus-draw.focus-active::before {
+      content: "";
+      position: absolute;
+      inset: -7px -16px 2px -16px;
+      border: 2px solid rgba(72, 217, 239, 0.76);
+      border-radius: 8px;
+      box-shadow: 0 0 26px rgba(72, 217, 239, 0.24);
+      pointer-events: none;
+      animation: drawFrame 1.35s cubic-bezier(.16, 1, .3, 1) both, frameBreath 2.8s ease-in-out 1.35s infinite;
+    }
+
+    header.focus-orbit.focus-active::before {
+      content: "";
+      position: absolute;
+      inset: -12px -22px -4px -22px;
+      border: 2px solid rgba(0, 229, 160, 0.62);
+      border-radius: 999px;
+      border-left-color: transparent;
+      box-shadow: 0 0 24px rgba(0, 229, 160, 0.22);
+      pointer-events: none;
+      animation: orbitSketch 1.55s cubic-bezier(.16, 1, .3, 1) both, orbitBreath 3s ease-in-out 1.55s infinite;
+    }
+
+    header.focus-line.focus-active::after {
+      animation: lineSweep 1.15s cubic-bezier(.16, 1, .3, 1) both, lineBreath 2.6s ease-in-out 1.15s infinite;
+    }
+
+    .module-chip.focus-active,
+    .trust-node.focus-active,
+    .glass-card.focus-active,
+    .question-card.focus-active,
+    .cudos-item.focus-active,
+    .portrait-card.focus-active {
+      scale: 1.025;
+    }
+
+    .slide[data-mode="wrong-scan"] .focus-active,
+    .slide[data-mode="risk"] .focus-active {
+      border-color: rgba(255, 107, 138, 0.58) !important;
+      box-shadow: 0 0 36px rgba(255, 107, 138, 0.24) !important;
+    }
+
+    .slide[data-mode="answer-ring"] .focus-active,
+    .slide[data-mode="path"] .focus-active {
+      border-color: rgba(72, 217, 239, 0.64) !important;
+      box-shadow: 0 0 38px rgba(72, 217, 239, 0.30) !important;
+    }
+
+    .slide[data-mode="module-float"] .focus-active {
+      translate: 0 -9px;
+      box-shadow: 0 0 36px rgba(0, 229, 160, 0.28) !important;
+    }
+
+    .slide[data-mode="node-flow"] .focus-active,
+    .slide[data-mode="flow"] .focus-active {
+      border-color: rgba(72, 217, 239, 0.72) !important;
+      box-shadow: 0 0 38px rgba(72, 217, 239, 0.28) !important;
+    }
+
+    .slide[data-mode="summary-sync"] .focus-active {
+      filter: saturate(1.24) brightness(1.05);
+      box-shadow: 0 0 42px rgba(255, 209, 102, 0.26) !important;
+    }
+
+    .option.focus-active::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .slide[data-mode="wrong-scan"] .option.focus-active::after {
+      background: linear-gradient(90deg, transparent, rgba(255, 107, 138, 0.28), transparent);
+      animation: warningScan 1.3s ease-in-out infinite;
+    }
+
+    .slide[data-mode="answer-ring"] .option.good.focus-active::after {
+      border: 1px solid rgba(72, 217, 239, 0.84);
+      box-shadow: inset 0 0 18px rgba(72, 217, 239, 0.18), 0 0 22px rgba(72, 217, 239, 0.34);
+      animation: answerRing 1.8s ease-in-out infinite;
+    }
+
+    .trust-line.focus-active {
+      height: 4px;
+      opacity: 1;
+      overflow: visible;
+      filter: drop-shadow(0 0 10px rgba(72, 217, 239, 0.52));
+    }
+
+    .trust-line.focus-active::after {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--cyan);
+      transform: translateY(-50%);
+      box-shadow: 0 0 16px rgba(72, 217, 239, 0.80);
+      animation: nodeSpark 1.4s ease-in-out infinite;
+    }
+
+    @keyframes focusBreath {
+      0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 24px rgba(0, 229, 160, 0.18); }
+      50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 42px rgba(72, 217, 239, 0.30); }
+    }
+
+    @keyframes textAura {
+      0%, 100% { text-shadow: 0 10px 42px rgba(0, 0, 0, 0.52), 0 0 24px rgba(0, 229, 160, 0.12); }
+      50% { text-shadow: 0 10px 42px rgba(0, 0, 0, 0.52), 0 0 34px rgba(72, 217, 239, 0.36); }
+    }
+
+    @keyframes warningScan {
+      from { transform: translateX(-100%); opacity: 0.15; }
+      45% { opacity: 1; }
+      to { transform: translateX(100%); opacity: 0.15; }
+    }
+
+    @keyframes answerRing {
+      0%, 100% { opacity: 0.52; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.025); }
+    }
+
+    @keyframes nodeSpark {
+      0%, 100% { opacity: 0.45; scale: 0.72; }
+      50% { opacity: 1; scale: 1.18; }
+    }
+
+    @keyframes drawFrame {
+      0% { clip-path: inset(0 100% 100% 0); opacity: 0.25; }
+      32% { clip-path: inset(0 0 100% 0); opacity: 0.95; }
+      58% { clip-path: inset(0 0 0 92%); }
+      80% { clip-path: inset(92% 0 0 0); }
+      100% { clip-path: inset(0); opacity: 1; }
+    }
+
+    @keyframes frameBreath {
+      0%, 100% { opacity: 0.54; filter: drop-shadow(0 0 8px rgba(72, 217, 239, 0.20)); }
+      50% { opacity: 0.96; filter: drop-shadow(0 0 18px rgba(72, 217, 239, 0.38)); }
+    }
+
+    @keyframes orbitSketch {
+      0% { transform: scaleX(0.18) rotate(-3deg); opacity: 0; }
+      55% { transform: scaleX(1.04) rotate(-3deg); opacity: 1; }
+      100% { transform: scaleX(1) rotate(-3deg); opacity: 0.90; }
+    }
+
+    @keyframes orbitBreath {
+      0%, 100% { border-color: rgba(0, 229, 160, 0.42); border-left-color: transparent; }
+      50% { border-color: rgba(255, 209, 102, 0.74); border-left-color: transparent; }
+    }
+
+    @keyframes lineSweep {
+      from { transform: scaleX(0); opacity: 0.25; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+
+    @keyframes lineBreath {
+      0%, 100% { opacity: 0.56; }
+      50% { opacity: 1; }
+    }
+
+    .float-card {
+      animation: softDrift 7.6s ease-in-out infinite;
+      animation-delay: var(--float-delay, 0s);
+    }
+
+    @keyframes softDrift {
+      0%, 100% { translate: 0 0; }
+      33% { translate: 5px -7px; }
+      66% { translate: -4px 5px; }
+    }
+
+    .glass-card,
+    .question-card,
+    .portrait-card,
+    .system-panel,
+    .decision-card,
+    .trust-panel,
+    .start-card {
+      border: 1px solid var(--line);
+      background: var(--glass);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 42px rgba(0, 0, 0, 0.14);
+      backdrop-filter: blur(6px) saturate(1.04);
+    }
+
+    .system-panel {
+      position: relative;
+      min-height: 330px;
+      border-radius: 8px;
+      padding: 26px;
+      overflow: hidden;
+    }
+
+    .system-panel::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px dashed rgba(127, 255, 214, 0.18);
+      border-radius: 50%;
+      animation: slowSpin 18s linear infinite;
+    }
+
+    .system-core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 116px;
+      height: 116px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #03100c;
+      font-weight: 900;
+      background: radial-gradient(circle, rgba(239, 255, 249, 0.98), rgba(0, 229, 160, 0.86) 50%, rgba(72, 217, 239, 0.52) 78%);
+      box-shadow: 0 0 36px rgba(0, 229, 160, 0.42);
+      transform: translate(-50%, -50%);
+    }
+
+    .module-chip {
+      position: absolute;
+      min-width: 92px;
+      padding: 8px 12px;
+      border: 1px solid rgba(127, 255, 214, 0.34);
+      border-radius: 999px;
+      background: rgba(4, 10, 13, 0.18);
+      color: rgba(239, 255, 249, 0.88);
+      font-size: 14px;
+      text-align: center;
+      box-shadow: 0 0 22px rgba(0, 229, 160, 0.11);
+      animation: floatChip 5s ease-in-out infinite;
+      animation-delay: var(--float-delay, 0s);
+    }
+
+    .module-chip:nth-of-type(1) { left: 8%; top: 18%; }
+    .module-chip:nth-of-type(2) { right: 10%; top: 20%; }
+    .module-chip:nth-of-type(3) { left: 12%; bottom: 20%; }
+    .module-chip:nth-of-type(4) { right: 8%; bottom: 22%; }
+    .module-chip:nth-of-type(5) { left: 39%; bottom: 7%; }
+
+    @keyframes slowSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes floatChip {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .glass-card {
+      position: relative;
+      border-radius: 8px;
+      padding: 20px;
+      min-height: 176px;
+      overflow: hidden;
+    }
+
+    .glass-card::after {
+      content: "";
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green), rgba(72, 217, 239, 0.72));
+      transform-origin: left;
+      animation: loadBar 2.8s ease-in-out infinite;
+      animation-delay: var(--delay, 0ms);
+    }
+
+    @keyframes loadBar {
+      0%, 18% { transform: scaleX(0.12); opacity: 0.45; }
+      62%, 100% { transform: scaleX(1); opacity: 0.95; }
+    }
+
+    .glass-card .num {
+      font-family: ui-monospace, monospace;
+      color: var(--green);
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .glass-card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    .glass-card p,
+    .question-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.58;
+      font-size: 16px;
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .question-card {
+      position: relative;
+      border-radius: 8px;
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+      min-height: 315px;
+      overflow: hidden;
+    }
+
+    .question-card::before {
+      content: "";
+      position: absolute;
+      left: 23px;
+      top: 86px;
+      bottom: 48px;
+      width: 1px;
+      background: linear-gradient(rgba(0, 229, 160, 0.60), rgba(72, 217, 239, 0.05));
+    }
+
+    .question-card h3 {
+      margin: 0;
+      font-size: 24px;
+      color: var(--text);
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .option {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 9px 11px;
+      color: rgba(239, 255, 249, 0.82);
+      background: rgba(255, 255, 255, 0.018);
+      font-size: 14px;
+    }
+
+    .option.good {
+      border-color: rgba(0, 229, 160, 0.50);
+      color: rgba(239, 255, 249, 0.98);
+      box-shadow: inset 3px 0 0 rgba(0, 229, 160, 0.72), 0 0 22px rgba(0, 229, 160, 0.12);
+    }
+
+    .answer-chip {
+      display: inline-flex;
+      width: fit-content;
+      border: 1px solid rgba(0, 229, 160, 0.42);
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: var(--green);
+      background: rgba(0, 229, 160, 0.10);
+      font: 700 12px ui-monospace, monospace;
+      letter-spacing: 0.08em;
+    }
+
+    .contract {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .trust-panel {
+      position: relative;
+      min-height: 360px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .trust-node {
+      position: absolute;
+      width: 138px;
+      height: 138px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border-radius: 50%;
+      border: 1px solid rgba(127, 255, 214, 0.30);
+      background: rgba(4, 10, 13, 0.16);
+      box-shadow: 0 0 28px rgba(0, 229, 160, 0.12);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .trust-node small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .trust-node.public { left: 9%; top: 31%; }
+    .trust-node.expert { right: 9%; top: 13%; }
+    .trust-node.ethics { right: 21%; bottom: 10%; }
+
+    .trust-line {
+      position: absolute;
+      height: 2px;
+      transform-origin: left center;
+      background: linear-gradient(90deg, transparent, rgba(0, 229, 160, 0.90), rgba(72, 217, 239, 0.10));
+      animation: pulseLine 2.8s ease-in-out infinite;
+    }
+
+    .trust-line.one { left: 31%; top: 44%; width: 34%; transform: rotate(-18deg); }
+    .trust-line.two { right: 22%; top: 47%; width: 27%; transform: rotate(83deg); }
+    .trust-line.three { left: 31%; bottom: 28%; width: 42%; transform: rotate(11deg); }
+
+    @keyframes pulseLine {
+      0%, 100% { opacity: 0.32; filter: blur(0); }
+      50% { opacity: 1; filter: blur(0.4px); }
+    }
+
+    .cudos-layout {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .cudos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .cudos-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      background: var(--glass);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cudos-item::after {
+      content: "";
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 22px rgba(0, 229, 160, 0.70);
+      animation: starPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(0.72); opacity: 0.45; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .cudos-item b {
+      color: var(--green);
+      font-size: 30px;
+      margin-right: 8px;
+    }
+
+    .cudos-item span {
+      color: var(--text);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .cudos-item p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .portrait-card {
+      border-radius: 8px;
+      padding: 16px;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 12px;
+      min-height: 100%;
+    }
+
+    .portrait-card img {
+      width: 100%;
+      height: 100%;
+      max-height: 370px;
+      object-fit: cover;
+      object-position: center 18%;
+      border-radius: 10px;
+      filter: saturate(0.9) contrast(1.03);
+    }
+
+    .caption {
+      color: var(--faint);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .chrome {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 18px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font: 600 12px ui-monospace, monospace;
+      letter-spacing: 0.04em;
+    }
+
+    .progress {
+      --ratio: 0;
+      position: relative;
+      height: 34px;
+      min-width: 220px;
+      border-radius: 999px;
+      background: rgba(4, 10, 13, 0.12);
+      border: 1px solid rgba(127, 255, 214, 0.14);
+      backdrop-filter: blur(5px);
+    }
+
+    .progress::before,
+    .progress::after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      top: 50%;
+      height: 4px;
+      border-radius: 999px;
+      transform: translateY(-50%);
+    }
+
+    .progress::before {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .progress::after {
+      right: auto;
+      width: calc(var(--ratio) * (100% - 36px));
+      background: linear-gradient(90deg, var(--green), var(--cyan));
+      box-shadow: 0 0 16px rgba(0, 229, 160, 0.36);
+      transition: width 560ms cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .progress span {
+      --i: 0;
+      position: absolute;
+      left: calc(18px + var(--i) * ((100% - 36px) / 5));
+      top: 50%;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(239, 255, 249, 0.36);
+      border: 1px solid rgba(127, 255, 214, 0.42);
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      transition: background 260ms ease, box-shadow 260ms ease, transform 260ms ease;
+    }
+
+    .progress span.done {
+      background: var(--green);
+      box-shadow: 0 0 16px rgba(0, 229, 160, 0.62);
+    }
+
+    .progress span.active {
+      transform: translate(-50%, -50%) scale(1.34);
+    }
+
+    .train-head {
+      position: absolute;
+      left: calc(18px + var(--ratio) * (100% - 36px));
+      top: 50%;
+      width: 42px;
+      height: 22px;
+      transform: translate(-50%, -77%);
+      transition: left 560ms cubic-bezier(.18, .9, .18, 1.12);
+      filter: drop-shadow(0 0 12px rgba(0, 229, 160, 0.46));
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .train-head::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      width: 29px;
+      height: 12px;
+      border: 1px solid rgba(72, 217, 239, 0.75);
+      border-radius: 3px 8px 4px 3px;
+      background:
+        linear-gradient(90deg, rgba(0, 229, 160, 0.92), rgba(72, 217, 239, 0.72)),
+        radial-gradient(circle at 82% 35%, rgba(255, 255, 255, 0.90), transparent 22%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62);
+    }
+
+    .train-head::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      bottom: 3px;
+      width: 35px;
+      height: 5px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 8px 50%, rgba(239, 255, 249, 0.96) 0 2px, transparent 2.4px),
+        radial-gradient(circle at 25px 50%, rgba(239, 255, 249, 0.96) 0 2px, transparent 2.4px),
+        linear-gradient(90deg, rgba(0, 229, 160, 0.16), rgba(72, 217, 239, 0.28));
+    }
+
+    .control {
+      border: 1px solid rgba(127, 255, 214, 0.22);
+      border-radius: 999px;
+      background: rgba(7, 14, 18, 0.34);
+      color: var(--text);
+      padding: 8px 12px;
+      font: 700 12px ui-monospace, monospace;
+      cursor: pointer;
+    }
+
+    .control:hover {
+      border-color: rgba(0, 229, 160, 0.58);
+    }
+
+    .notes-panel {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      z-index: 40;
+      width: min(430px, 42vw);
+      max-height: calc(100% - 96px);
+      overflow: auto;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(127, 255, 214, 0.20);
+      background: rgba(4, 9, 12, 0.70);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .notes-panel.open {
+      display: block;
+    }
+
+    .notes-panel h4 {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: 14px;
+    }
+
+    .notes-panel p {
+      margin: 0;
+      color: rgba(239, 255, 249, 0.78);
+      line-height: 1.72;
+      font-size: 14px;
+      white-space: pre-wrap;
+    }
+
+    .start-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 80;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      backdrop-filter: none;
+    }
+
+    .start-card {
+      width: min(560px, 80%);
+      border-radius: 8px;
+      padding: 30px;
+      background: rgba(4, 10, 13, 0.20);
+      text-align: center;
+    }
+
+    .start-card h2 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .start-card p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .start-button {
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green), var(--cyan));
+      color: #03100c;
+      padding: 12px 22px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0, 229, 160, 0.22);
+    }
+
+    .notes {
+      display: none;
+    }
+
+    @media (max-width: 760px) {
+      .app { padding: 12px; }
+      .deck { width: calc(100vw - 24px); }
+      .slide { padding: 34px 28px 68px; }
+      .brand-logo {
+        top: 14px;
+        right: 16px;
+        width: 104px;
+        min-width: 0;
+        padding: 6px 8px;
+      }
+      .hero-grid,
+      .contract,
+      .cudos-layout,
+      .question-grid {
+        grid-template-columns: 1fr;
+      }
+      .card-grid,
+      .cudos-grid {
+        grid-template-columns: 1fr;
+      }
+      .system-panel,
+      .trust-panel {
+        min-height: 260px;
+      }
+      .chrome {
+        left: 14px;
+        right: 14px;
+        grid-template-columns: auto 1fr;
+      }
+      .control {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <iframe class="background-frame" src="assets/background.html" aria-hidden="true"></iframe>
+  <div class="shade"></div>
+
+  <main class="app">
+    <div class="deck" id="deck">
+      <div class="brand-logo" aria-label="华大教育">
+        <img src="assets/华大logo1.png" alt="华大教育 BGI College">
+      </div>
+      <section class="slide active slide-hero" data-audio="audio/slide-01.mp3">
+        <header class="reveal focusable focus-draw" data-focus="s1-open">
+          <div class="eyebrow">Lesson 01 / Biointelligence Ethics</div>
+          <h1>伦理是科研的<br><span class="gradient-word">必备操作系统</span></h1>
+        </header>
+        <div class="body hero-grid">
+          <div class="reveal focusable" style="--delay: 120ms" data-focus="s1-danger">
+            <p class="statement">技术越强，伦理越不是 <span class="ink-amber">“加分项”</span>，而是防止科研失控的 <span class="ink-cyan">底层系统</span>。</p>
+            <p class="statement muted">一个不懂伦理的 <span class="ink-rose">生物信息学博士生</span>，可能比普通人更危险。</p>
+          </div>
+          <div class="system-panel reveal focusable float-card" style="--delay: 220ms" data-focus="s1-os" aria-hidden="true">
+            <span class="module-chip focusable" data-focus="s1-data" style="--float-delay: .1s">数据</span>
+            <span class="module-chip focusable" data-focus="s1-sample" style="--float-delay: .8s">样本</span>
+            <span class="module-chip focusable" data-focus="s1-publish" style="--float-delay: 1.4s">发表</span>
+            <span class="module-chip focusable" data-focus="s1-compliance" style="--float-delay: 2.1s">合规</span>
+            <span class="module-chip focusable" data-focus="s1-trust" style="--float-delay: 2.8s">公众信任</span>
+            <div class="system-core focusable" data-focus="s1-os-core">ETHICS<br>OS</div>
+          </div>
+        </div>
+        <aside class="notes">好，同学们，欢迎大家来到《生物智能伦理与合规》这门课。
+
+我先问大家一个问题：你们从小到大上过多少门伦理课？小学的思想品德，初中的政治，高中的课程，也许算半个。可是到了大学，很多时候伦理教育就停留在“要做一个好人”这个层次。
+
+但是，从今天开始，我希望大家换一个理解：伦理不是好人好事，伦理是做科研的必备操作系统。
+
+就像电脑开机必须先加载系统，不加载系统，软件再强也运行不起来。科研也是一样。如果不做伦理思考，你的科研能力越强，造成的破坏可能越大。
+
+一个不懂伦理的生物信息学博士生，和一个不懂伦理的普通人，谁更危险？答案显然是前者。因为他掌握的是可能影响成千上万人生命、隐私和尊严的技术与数据。</aside>
+      </section>
+
+      <section class="slide" data-audio="audio/slide-02.mp3">
+        <header class="reveal focusable focus-orbit" data-focus="s2-title">
+          <div class="eyebrow">Why Junior Year Matters</div>
+          <h2>你的科研 <span class="ink-cyan">“出厂设置”</span> 是什么？</h2>
+        </header>
+        <div class="body">
+          <div class="card-grid">
+            <div class="glass-card reveal focusable float-card" data-focus="s2-lab" style="--delay: 80ms; --float-delay: .2s"><div class="num">BOOT 01</div><h3>进实验室</h3><p>开始面对真实项目、真实样本与真实责任。</p></div>
+            <div class="glass-card reveal focusable float-card" data-focus="s2-data" style="--delay: 180ms; --float-delay: .8s"><div class="num">BOOT 02</div><h3>接触数据</h3><p>数据不只是数字，也可能是人的身体、身份和命运。</p></div>
+            <div class="glass-card reveal focusable float-card" data-focus="s2-judge" style="--delay: 280ms; --float-delay: 1.4s"><div class="num">BOOT 03</div><h3>做判断</h3><p>导师、合作、论文、发表压力会同时出现。</p></div>
+          </div>
+          <p class="statement muted reveal focusable" data-focus="s2-warning" style="--delay: 420ms">伦理系统 <span class="ink-amber">装晚了</span>，就容易在真实科研环境里 <span class="ink-rose">出大事</span>。</p>
+        </div>
+        <aside class="notes">这就是我们为什么要在大三阶段学习伦理。
+
+大三意味着什么？意味着你们很快要进入实验室，接触真实数据，参与真正意义上的科研项目。这个时间点，恰恰是最需要安装伦理操作系统的时候。
+
+如果装得太晚，就容易在真实科研环境中出问题。
+
+请你们先在心里想一下：你的科研“出厂设置”是什么？当导师、论文、数据、合作、发表压力同时出现时，你默认会怎么判断？
+
+接下来，我们会进入一个核心概念：专家的社会契约。它会解释为什么科学能力越强，伦理责任反而越重。</aside>
+      </section>
+
+      <section class="slide" data-audio="audio/slide-03.mp3">
+        <header class="reveal focusable focus-line" data-focus="s3-title">
+          <div class="eyebrow">Scenario Thinking / A-B</div>
+          <h2>直觉，可能是错的</h2>
+        </header>
+        <div class="body question-grid">
+          <div class="question-card reveal focusable float-card" data-focus="s3-a" style="--delay: 100ms; --float-delay: .1s">
+            <span class="answer-chip">情境 A / 合规底线</span>
+            <h3>跨境发送 <span class="ink-cyan">癌症患者基因数据</span>？</h3>
+            <div class="options">
+              <div class="option focusable" data-focus="s3-a-wrong">A. 导师让发就发</div>
+              <div class="option focusable" data-focus="s3-a-anon">B. 删除姓名后发送</div>
+              <div class="option">C. 问问是否要走流程</div>
+              <div class="option good focusable" data-focus="s3-a-good">D. 确认合规前不能发</div>
+            </div>
+            <p>关键：人类遗传资源跨境不是“匿名化”就结束。</p>
+          </div>
+          <div class="question-card reveal focusable float-card" data-focus="s3-b" style="--delay: 220ms; --float-delay: 1s">
+            <span class="answer-chip">情境 B / 科研诚信</span>
+            <h3>有缺陷的方法让结果 <span class="ink-amber">更显著</span>？</h3>
+            <div class="options">
+              <div class="option focusable" data-focus="s3-b-wrong">A. 赶紧用</div>
+              <div class="option focusable" data-focus="s3-b-hide">B. 悄悄用但不引用</div>
+              <div class="option good focusable" data-focus="s3-b-good">C. 老实报告</div>
+              <div class="option">D. 举报论文</div>
+            </div>
+            <p>关键：显著性不是科学的目的，诚实才是底线。</p>
+          </div>
+        </div>
+        <aside class="notes">接下来我们看两个情境思考题。这些题都改编自真实世界中的伦理风险场景。
+
+第一个情境：导师让你把国内癌症患者的基因数据发给美国合作者先看一下，你会怎么做？
+
+很多人的第一反应可能是：导师让发就发，合作需要效率。也有人会想：把姓名删掉应该就可以了。但这里真正的问题是，人类遗传资源跨境流动不是简单匿名就能解决的，它涉及审批、合规和国家层面的生物安全管理。
+
+第二个情境：你发现一篇 Nature 论文的数据分析方法有缺陷，但这个方法恰好能让你的实验结果更显著。你会不会使用？
+
+这道题考察的是科研诚信。显著性不是科学的目的，诚实才是科学的底线。</aside>
+      </section>
+
+      <section class="slide" data-audio="audio/slide-04.mp3">
+        <header class="reveal focusable focus-draw" data-focus="s4-title">
+          <div class="eyebrow">Scenario Thinking / C-D</div>
+          <h2>善意，也可能需要制度约束</h2>
+        </header>
+        <div class="body question-grid">
+          <div class="question-card reveal focusable float-card" data-focus="s4-c" style="--delay: 100ms; --float-delay: .2s">
+            <span class="answer-chip">情境 C / 偶然发现</span>
+            <h3>AI 识别出 <span class="ink-rose">HIV 相关标记</span>？</h3>
+            <p>研究目标之外的发现，不能靠个人热心直接行动，也不能简单忽略。</p>
+            <p class="accent-text focusable" data-focus="s4-c-path">最佳路径：回到方案，报告伦理委员会。</p>
+          </div>
+          <div class="question-card reveal focusable float-card" data-focus="s4-d" style="--delay: 220ms; --float-delay: 1.1s">
+            <span class="answer-chip">情境 D / 治疗性误解</span>
+            <h3>治疗患者，还是记录 <span class="ink-amber">自然病程</span>？</h3>
+            <p>患者可能把“参与研究”误认为“接受治疗”。</p>
+            <p class="accent-text focusable" data-focus="s4-d-path">关键：知情同意不能只依赖主治医生个人。</p>
+          </div>
+        </div>
+        <aside class="notes">我们继续看另外两个情境。
+
+第三个情境：你的 AI 算法意外识别出一位研究参与者可能携带 HIV 感染相关标记，但他参加的是糖尿病研究。你该不该主动告诉他？
+
+这就是经典的偶然发现问题。研究者不能凭个人热心直接行动，也不能简单忽略。最佳路径通常是回到预先设定的方案，并向伦理委员会报告，由委员会判断后续责任。
+
+第四个情境：一位医生在发展中国家面对罕见热带疾病。她既可以治疗患者，也可以记录自然病程，为未来医学留下数据。当地患者又非常信任她。
+
+这里的关键风险是治疗性误解。患者可能以为参加研究就是接受治疗。所以，知情同意不能只依赖医生个人，更需要制度化保护。</aside>
+      </section>
+
+      <section class="slide" data-audio="audio/slide-05.mp3">
+        <header class="reveal focusable focus-line" data-focus="s5-title">
+          <div class="eyebrow">Social Contract of Experts</div>
+          <h2>专家的 <span class="gradient-word">社会契约</span></h2>
+        </header>
+        <div class="body contract">
+          <p class="statement reveal focusable" data-focus="s5-contract" style="--delay: 100ms">公众看不懂专业细节，却愿意把 <span class="ink-cyan">信任</span> 交给专业共同体。</p>
+          <div class="trust-panel reveal focusable float-card" data-focus="s5-map" style="--delay: 220ms" aria-hidden="true">
+            <div class="trust-line one focusable" data-focus="s5-line-public"></div>
+            <div class="trust-line two focusable" data-focus="s5-line-expert"></div>
+            <div class="trust-line three focusable" data-focus="s5-line-ethics"></div>
+            <div class="trust-node public focusable" data-focus="s5-public">公众信任<small>授权专业共同体</small></div>
+            <div class="trust-node expert focusable" data-focus="s5-expert">专业权力<small>掌握不可见知识</small></div>
+            <div class="trust-node ethics focusable" data-focus="s5-ethics">伦理责任<small>用制度回应信任</small></div>
+          </div>
+        </div>
+        <aside class="notes">四个情境之后，我们进入一个重要概念：专家的社会契约。
+
+这个社会有一份隐性的契约。作为未来的科学家、工程师、医生，你们会掌握公众看不懂的专业知识。一个普通人拿到一段基因序列，通常不知道它意味着什么。但他为什么愿意相信你？因为他相信你接受过专业训练，也相信你有职业操守。
+
+这份信任不是凭空来的，而是公众交给专业共同体的权力。
+
+所以，伦理不是外在束缚，而是你回应公众信任的方式。你的专业身份会天然带来权威，但一个错误决定，也可能消耗整个行业长期积累的信任。
+
+这就是为什么伦理不是选修课，而是职业准入门槛。</aside>
+      </section>
+
+      <section class="slide" data-audio="audio/slide-06.mp3">
+        <header class="reveal focusable focus-orbit" data-focus="s6-title">
+          <div class="eyebrow">Merton / CUDOS Norms</div>
+          <h2><span class="gradient-word">CUDOS</span>：科学家的四重契约</h2>
+        </header>
+        <div class="body cudos-layout">
+          <div class="cudos-grid">
+            <div class="cudos-item reveal focusable float-card" data-focus="s6-c" style="--delay: 80ms; --float-delay: .2s"><b>C</b><span>公有性</span><p>科学知识是公共产品，应为全人类共享。</p></div>
+            <div class="cudos-item reveal focusable float-card" data-focus="s6-u" style="--delay: 170ms; --float-delay: .8s"><b>U</b><span>普遍性</span><p>评价成果看证据价值，而非研究者身份。</p></div>
+            <div class="cudos-item reveal focusable float-card" data-focus="s6-d" style="--delay: 260ms; --float-delay: 1.4s"><b>D</b><span>无私利性</span><p>科学家应追求真理，而非个人或经济利益。</p></div>
+            <div class="cudos-item reveal focusable float-card" data-focus="s6-o" style="--delay: 350ms; --float-delay: 2s"><b>O</b><span>有组织的怀疑主义</span><p>对科学主张进行系统性、批判性审查。</p></div>
+          </div>
+          <div class="portrait-card reveal focusable float-card" data-focus="s6-merton" style="--delay: 430ms; --float-delay: .6s">
+            <img src="assets/01_Robert_K_Merton_肖像.jpg" alt="Robert K. Merton 肖像">
+            <div class="caption">Robert K. Merton，CUDOS 科学规范提出者。图片来源：Wikimedia Commons / Nationaal Archief, Eric Koch / Anefo (1965), CC0。</div>
+          </div>
+        </div>
+        <aside class="notes">最后，我们看 Robert K. Merton 提出的 CUDOS 规范。
+
+1942 年，Merton 提出了科学精神的四大规范，后来常被概括为 CUDOS。
+
+C 是公有性，意思是科学知识应当成为公共产品，而不是少数人的私产。
+
+U 是普遍性，意思是评价科学成果时，应当看证据和价值，而不是看研究者的身份、国籍、地位。
+
+D 是无私利性，强调科学家应追求真理，而不是为了个人利益扭曲研究。
+
+O 是有组织的怀疑主义，要求科学共同体对每一个科学主张进行系统、公开、批判性的审查。
+
+Merton 想提醒我们：科学不是孤立天才的游戏。科学家和社会之间有契约。社会给你自由、资源和信任，你要用诚实、客观和责任来回报。</aside>
+      </section>
+
+      <div class="notes-panel" id="notesPanel">
+        <h4>逐字稿</h4>
+        <p id="notesText"></p>
+      </div>
+
+      <div class="chrome">
+        <div id="counter">01 / 06</div>
+        <div class="progress" id="progress"><i class="train-head" aria-hidden="true"></i></div>
+        <button class="control" id="playToggle" type="button">PAUSE</button>
+        <button class="control" id="notesToggle" type="button">NOTES</button>
+      </div>
+
+      <div class="start-layer" id="startLayer">
+        <div class="start-card">
+          <h2>第 1 课时试做版</h2>
+          <p>点击后开始播放。页面将使用本地真人语音讲解，并按每页音频结束自动推进到下一页。</p>
+          <button class="start-button" id="startButton" type="button">开始课程</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const progress = document.getElementById("progress");
+    const counter = document.getElementById("counter");
+    const startLayer = document.getElementById("startLayer");
+    const startButton = document.getElementById("startButton");
+    const playToggle = document.getElementById("playToggle");
+    const notesToggle = document.getElementById("notesToggle");
+    const notesPanel = document.getElementById("notesPanel");
+    const notesText = document.getElementById("notesText");
+    const backgroundFrame = document.querySelector(".background-frame");
+    const audio = new Audio();
+    const backgroundMusicConfig = {
+      src: "assets/background-music/01-serene-view-443.mp3",
+      title: "Serene View",
+      artist: "Arulo",
+      gainDb: -24,
+      volume: 0.063
+    };
+    const backgroundMusic = new Audio();
+    if (backgroundMusicConfig.src) {
+      backgroundMusic.src = backgroundMusicConfig.src;
+      backgroundMusic.loop = true;
+      backgroundMusic.volume = backgroundMusicConfig.volume;
+    }
+    const recordedAudioAvailable = true;
+    const exportMode = new URLSearchParams(window.location.search).has("export");
+    const slideSegments = [
+      [
+        { audio: "audio/segments/slide-01-01.mp3", focus: ["s1-open"], mode: "keyword-glow" },
+        { audio: "audio/segments/slide-01-02.mp3", focus: ["s1-os", "s1-os-core", "s1-data", "s1-sample", "s1-publish", "s1-compliance", "s1-trust"], mode: "module-float" },
+        { audio: "audio/segments/slide-01-03.mp3", focus: ["s1-danger", "s1-os-core"], mode: "summary-sync" }
+      ],
+      [
+        { audio: "audio/segments/slide-02-01.mp3", focus: ["s2-title"], mode: "keyword-glow" },
+        { audio: "audio/segments/slide-02-02.mp3", focus: ["s2-lab"], mode: "module-float" },
+        { audio: "audio/segments/slide-02-03.mp3", focus: ["s2-data"], mode: "module-float" },
+        { audio: "audio/segments/slide-02-04.mp3", focus: ["s2-judge", "s2-warning"], mode: "summary-sync" }
+      ],
+      [
+        { audio: "audio/segments/slide-03-01.mp3", focus: ["s3-title"], mode: "keyword-glow" },
+        { audio: "audio/segments/slide-03-02.mp3", focus: ["s3-a", "s3-a-wrong", "s3-a-anon"], mode: "wrong-scan" },
+        { audio: "audio/segments/slide-03-03.mp3", focus: ["s3-a-good"], mode: "answer-ring" },
+        { audio: "audio/segments/slide-03-04.mp3", focus: ["s3-b", "s3-b-wrong", "s3-b-hide"], mode: "wrong-scan" },
+        { audio: "audio/segments/slide-03-05.mp3", focus: ["s3-b-good"], mode: "answer-ring" }
+      ],
+      [
+        { audio: "audio/segments/slide-04-01.mp3", focus: ["s4-title"], mode: "keyword-glow" },
+        { audio: "audio/segments/slide-04-02.mp3", focus: ["s4-c"], mode: "wrong-scan" },
+        { audio: "audio/segments/slide-04-03.mp3", focus: ["s4-c-path"], mode: "answer-ring" },
+        { audio: "audio/segments/slide-04-04.mp3", focus: ["s4-d"], mode: "wrong-scan" },
+        { audio: "audio/segments/slide-04-05.mp3", focus: ["s4-d-path"], mode: "answer-ring" }
+      ],
+      [
+        { audio: "audio/segments/slide-05-01.mp3", focus: ["s5-title", "s5-contract"], mode: "keyword-glow" },
+        { audio: "audio/segments/slide-05-02.mp3", focus: ["s5-public", "s5-line-public"], mode: "node-flow" },
+        { audio: "audio/segments/slide-05-03.mp3", focus: ["s5-expert", "s5-line-expert"], mode: "node-flow" },
+        { audio: "audio/segments/slide-05-04.mp3", focus: ["s5-ethics", "s5-line-ethics"], mode: "node-flow" },
+        { audio: "audio/segments/slide-05-05.mp3", focus: ["s5-contract", "s5-map"], mode: "summary-sync" }
+      ],
+      [
+        { audio: "audio/segments/slide-06-01.mp3", focus: ["s6-title", "s6-merton"], mode: "keyword-glow" },
+        { audio: "audio/segments/slide-06-02.mp3", focus: ["s6-c"], mode: "module-float" },
+        { audio: "audio/segments/slide-06-03.mp3", focus: ["s6-u"], mode: "module-float" },
+        { audio: "audio/segments/slide-06-04.mp3", focus: ["s6-d"], mode: "module-float" },
+        { audio: "audio/segments/slide-06-05.mp3", focus: ["s6-o"], mode: "answer-ring" },
+        { audio: "audio/segments/slide-06-06.mp3", focus: ["s6-merton", "s6-title"], mode: "summary-sync" }
+      ]
+    ];
+    let index = 0;
+    let segmentIndex = 0;
+    let playing = false;
+    let usingSpeech = false;
+    let fallbackStarted = false;
+    let segmentTimer = null;
+    let exportRatio = null;
+    let exportTimeline = [];
+    let exportTotalDuration = 0;
+
+    window.__deckDebug = {
+      audio,
+      state: () => ({
+        index,
+        segmentIndex,
+        playing,
+        src: audio.src,
+        paused: audio.paused,
+        currentTime: audio.currentTime,
+        readyState: audio.readyState,
+        backgroundMusic: backgroundMusicConfig,
+        exportMode
+      })
+    };
+
+    slides.forEach((_, i) => {
+      const bar = document.createElement("span");
+      bar.style.setProperty("--i", i);
+      bar.addEventListener("click", () => goTo(i, true));
+      progress.appendChild(bar);
+    });
+
+    function notesFor(i) {
+      return slides[i].querySelector(".notes")?.textContent.trim() || "";
+    }
+
+    function updateUI() {
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
+      const ratio = exportRatio ?? (slides.length > 1 ? index / (slides.length - 1) : 0);
+      progress.style.setProperty("--ratio", ratio);
+      [...progress.querySelectorAll("span")].forEach((bar, i) => {
+        bar.classList.toggle("done", i <= index);
+        bar.classList.toggle("active", i === index);
+      });
+      counter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      notesText.textContent = notesFor(index);
+      applyFocus();
+    }
+
+    function currentSegments() {
+      return slideSegments[index] || [];
+    }
+
+    function applyFocus() {
+      const slide = slides[index];
+      const segments = currentSegments();
+      const active = segments[segmentIndex] || null;
+      const activeFocus = new Set(active?.focus || []);
+      const passedFocus = new Set(segments.slice(0, segmentIndex).flatMap(segment => segment.focus || []));
+      slide.dataset.mode = active?.mode || "";
+      slide.querySelectorAll(".focusable").forEach((element) => {
+        const key = element.dataset.focus;
+        element.classList.remove("focus-active", "focus-passed", "focus-idle");
+        if (!key) return;
+        if (activeFocus.has(key)) {
+          element.classList.add("focus-active");
+        } else if (passedFocus.has(key)) {
+          element.classList.add("focus-passed");
+        } else if (active) {
+          element.classList.add("focus-idle");
+        }
+      });
+    }
+
+    function stopSpeech() {
+      if (segmentTimer) {
+        clearTimeout(segmentTimer);
+        segmentTimer = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function playBackgroundMusic() {
+      if (!backgroundMusicConfig.src || exportMode) return;
+      backgroundMusic.volume = backgroundMusicConfig.volume;
+      backgroundMusic.play().catch(() => {});
+    }
+
+    function pauseBackgroundMusic() {
+      if (!backgroundMusicConfig.src) return;
+      backgroundMusic.pause();
+    }
+
+    function speakFallback(text) {
+      if (fallbackStarted) return;
+      fallbackStarted = true;
+      if (!("speechSynthesis" in window)) {
+        const words = text.length;
+        setTimeout(next, Math.max(8000, words * 130));
+        return;
+      }
+      usingSpeech = true;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "zh-CN";
+      utterance.rate = 0.92;
+      utterance.pitch = 0.92;
+      utterance.volume = 1;
+      const voices = window.speechSynthesis.getVoices();
+      const maleLike = voices.find(v => /male|男|Mandarin|Chinese|普通话/i.test(v.name));
+      if (maleLike) utterance.voice = maleLike;
+      utterance.onend = () => {
+        if (playing && usingSpeech) next();
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playCurrent() {
+      if (exportMode) return;
+      if (!playing) return;
+      stopSpeech();
+      audio.pause();
+      usingSpeech = false;
+      fallbackStarted = false;
+      if (!recordedAudioAvailable) {
+        speakFallback(notesFor(index));
+        return;
+      }
+      playSegment(0);
+    }
+
+    function playSegment(nextSegmentIndex) {
+      if (exportMode) return;
+      segmentIndex = nextSegmentIndex;
+      applyFocus();
+      const segment = currentSegments()[segmentIndex];
+      const src = segment?.audio || slides[index].dataset.audio;
+      if (!src && segment?.duration) {
+        segmentTimer = setTimeout(() => {
+          if (!playing) return;
+          if (segmentIndex < currentSegments().length - 1) {
+            playSegment(segmentIndex + 1);
+          } else {
+            next();
+          }
+        }, Math.max(0.05, Number(segment.duration)) * 1000);
+        return;
+      }
+      audio.src = src;
+      audio.currentTime = 0;
+      audio.play().catch(() => {
+        speakFallback(notesFor(index));
+      });
+    }
+
+    function goTo(nextIndex, restartAudio = false) {
+      index = Math.max(0, Math.min(slides.length - 1, nextIndex));
+      segmentIndex = 0;
+      updateUI();
+      if (playing || restartAudio) {
+        playing = true;
+        playToggle.textContent = "PAUSE";
+        playBackgroundMusic();
+        playCurrent();
+      }
+    }
+
+    function next() {
+      if (index < slides.length - 1) {
+        goTo(index + 1, true);
+      } else {
+        playing = false;
+        playToggle.textContent = "PLAY";
+        pauseBackgroundMusic();
+      }
+    }
+
+    function previous() {
+      goTo(index - 1, true);
+    }
+
+    audio.addEventListener("ended", () => {
+      if (!playing || usingSpeech) return;
+      const hasNextSegment = segmentIndex < currentSegments().length - 1;
+      if (hasNextSegment) {
+        playSegment(segmentIndex + 1);
+      } else {
+        next();
+      }
+    });
+    audio.addEventListener("error", () => {
+      if (playing) speakFallback(notesFor(index));
+    });
+
+    startButton.addEventListener("click", () => {
+      if (exportMode) return;
+      startLayer.style.display = "none";
+      playing = true;
+      playToggle.textContent = "PAUSE";
+      updateUI();
+      playBackgroundMusic();
+      playCurrent();
+    });
+
+    playToggle.addEventListener("click", () => {
+      if (exportMode) return;
+      playing = !playing;
+      playToggle.textContent = playing ? "PAUSE" : "PLAY";
+      if (playing) {
+        playBackgroundMusic();
+        playCurrent();
+      } else {
+        audio.pause();
+        pauseBackgroundMusic();
+        stopSpeech();
+      }
+    });
+
+    notesToggle.addEventListener("click", () => {
+      notesPanel.classList.toggle("open");
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (exportMode) return;
+      if (event.key === "ArrowRight") next();
+      if (event.key === "ArrowLeft") previous();
+      if (event.key === " ") {
+        event.preventDefault();
+        playToggle.click();
+      }
+      if (event.key.toLowerCase() === "n") notesToggle.click();
+    });
+
+    updateUI();
+
+    function buildExportTimeline(durations) {
+      exportTimeline = [];
+      exportTotalDuration = 0;
+      slideSegments.forEach((segments, slideIndex) => {
+        segments.forEach((segment, localSegmentIndex) => {
+          const duration = Math.max(0.05, Number(durations?.[segment.audio] ?? segment.duration ?? durations?.[exportTimeline.length] ?? 0));
+          const start = exportTotalDuration;
+          const end = start + duration;
+          exportTimeline.push({ slideIndex, segmentIndex: localSegmentIndex, start, end, duration, audio: segment.audio || null });
+          exportTotalDuration = end;
+        });
+      });
+      return exportTimeline;
+    }
+
+    function seekExport(time) {
+      if (!exportTimeline.length) buildExportTimeline([]);
+      const safeTime = Math.max(0, Math.min(Number(time) || 0, Math.max(0, exportTotalDuration - 0.001)));
+      const item = exportTimeline.find(entry => safeTime >= entry.start && safeTime < entry.end) || exportTimeline.at(-1);
+      if (!item) return null;
+      syncBackgroundExport(safeTime);
+      index = item.slideIndex;
+      segmentIndex = item.segmentIndex;
+      playing = false;
+      exportRatio = exportTotalDuration > 0 ? safeTime / exportTotalDuration : null;
+      startLayer.style.display = "none";
+      playToggle.textContent = "PLAY";
+      audio.pause();
+      pauseBackgroundMusic();
+      stopSpeech();
+      updateUI();
+      document.documentElement.style.setProperty("--export-time", safeTime.toFixed(3));
+      syncExportClock(safeTime, item);
+      return { time: safeTime, totalDuration: exportTotalDuration, ...item };
+    }
+
+    function syncBackgroundExport(time) {
+      const payload = { type: "deck-export-seek-background", time };
+      try {
+        const backgroundExport = backgroundFrame?.contentWindow?.__backgroundExport;
+        if (backgroundExport?.seek) {
+          backgroundExport.seek(time);
+          return;
+        }
+      } catch (error) {
+        // Fall back to postMessage below if same-origin direct access is unavailable.
+      }
+      backgroundFrame?.contentWindow?.postMessage(payload, "*");
+    }
+
+    function syncExportClock(time, item) {
+      if (!exportMode || !document.getAnimations) return;
+      const slideStart = exportTimeline.find(entry => entry.slideIndex === item.slideIndex)?.start ?? item.start;
+      const segmentLocalMs = Math.max(0, time - item.start) * 1000;
+      const slideLocalMs = Math.max(0, time - slideStart) * 1000;
+      const globalMs = Math.max(0, time) * 1000;
+      const focusAnimationNames = new Set([
+        "focusBreath",
+        "textAura",
+        "warningScan",
+        "answerRing",
+        "nodeSpark",
+        "drawFrame",
+        "frameBreath",
+        "orbitSketch",
+        "orbitBreath",
+        "lineSweep",
+        "lineBreath"
+      ]);
+      const revealAnimationNames = new Set(["revealUp"]);
+
+      document.body.offsetHeight;
+      document.getAnimations({ subtree: true }).forEach((animation) => {
+        const name = animation.animationName || "";
+        const target = animation.effect?.target;
+        let localTime = globalMs;
+
+        if (focusAnimationNames.has(name)) {
+          localTime = segmentLocalMs;
+        } else if (revealAnimationNames.has(name) && target?.closest?.(".slide.active")) {
+          localTime = slideLocalMs;
+        }
+
+        try {
+          animation.pause();
+          animation.currentTime = localTime;
+        } catch (error) {
+          // Some browser-generated transition animations are not seekable; export CSS disables transitions.
+        }
+      });
+    }
+
+    window.__deckExport = {
+      mode: exportMode,
+      segments: () => slideSegments.flat().map(segment => ({
+        audio: segment.audio || null,
+        duration: Number(segment.duration || 0),
+        silent: !segment.audio
+      })),
+      loadTimeline: (durations) => {
+        const timeline = buildExportTimeline(durations);
+        seekExport(0);
+        return { totalDuration: exportTotalDuration, segmentCount: timeline.length };
+      },
+      backgroundMusic: () => backgroundMusicConfig,
+      seek: seekExport,
+      state: () => ({ index, segmentIndex, totalDuration: exportTotalDuration, ratio: exportRatio })
+    };
+
+    if (exportMode) {
+      startLayer.style.display = "none";
+      playToggle.textContent = "PLAY";
+      document.documentElement.dataset.exportMode = "1";
+      seekExport(0);
+    }
+  </script>
+</body>
+</html>

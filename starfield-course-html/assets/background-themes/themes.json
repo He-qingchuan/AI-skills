@@ -1,0 +1,108 @@
+[
+  {
+    "slug": "morning-mist-lecture",
+    "name": "晨雾讲堂",
+    "mode": "dawn",
+    "tone": "低饱和暖晨光：朝阳、江面、远山、树影、阁楼剪影和横向慢雾。",
+    "palette": [
+      "#f4d296",
+      "#e9c6a1",
+      "#ccd7c7",
+      "#89aaa2",
+      "#556f6d",
+      "#263837"
+    ],
+    "features": [
+      "warm sunrise",
+      "river mist",
+      "distant hills",
+      "pavilion silhouette",
+      "slow birds",
+      "soft water reflection"
+    ]
+  },
+  {
+    "slug": "still-water-deep-space",
+    "name": "静水深海",
+    "mode": "ocean",
+    "tone": "透明水下纵深：深海光柱、折射水纹、透明水母、上浮气泡和缓慢海流。",
+    "palette": [
+      "#02080e",
+      "#061722",
+      "#082d3e",
+      "#1d6980",
+      "#78efe6",
+      "#d7fff7"
+    ],
+    "features": [
+      "deep water column",
+      "caustic refraction",
+      "transparent jellyfish",
+      "rising bubbles",
+      "slow current"
+    ]
+  },
+  {
+    "slug": "glass-academy",
+    "name": "玻璃书院",
+    "mode": "academy",
+    "tone": "现代大学知识空间：远处讲堂拱廊、半透明书页、书架纵深和知识光线。",
+    "palette": [
+      "#07090a",
+      "#161919",
+      "#27302d",
+      "#7adbd2",
+      "#f4f1df",
+      "#c9a95d"
+    ],
+    "features": [
+      "lecture arches",
+      "library shelves",
+      "glass pages",
+      "page texture",
+      "knowledge lines"
+    ]
+  },
+  {
+    "slug": "ink-cyan-flow",
+    "name": "墨韵流光",
+    "mode": "ink",
+    "tone": "暗宣纸上的克制人文空间：远山、墨痕晕染、纸纹、细金线和淡印记。",
+    "palette": [
+      "#171814",
+      "#23231d",
+      "#3a3a2f",
+      "#36594f",
+      "#d8d0b1",
+      "#b99456"
+    ],
+    "features": [
+      "warm paper field",
+      "distant ink mountains",
+      "ink diffusion",
+      "thin gold lines",
+      "subtle seal"
+    ]
+  },
+  {
+    "slug": "aurora-data-field",
+    "name": "极光数据穹顶",
+    "mode": "data",
+    "tone": "柔和科研数据空间：极光帷幕、曲面数据穹顶、低密度节点和序列碎片。",
+    "palette": [
+      "#030712",
+      "#07122a",
+      "#102448",
+      "#61d8ff",
+      "#7df3bd",
+      "#e3c06c"
+    ],
+    "features": [
+      "aurora veil",
+      "curved data dome",
+      "low density nodes",
+      "sequence fragments",
+      "path pulses"
+    ]
+  }
+]

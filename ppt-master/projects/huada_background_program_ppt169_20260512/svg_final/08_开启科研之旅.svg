@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="ctaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#005BAC" />
+      <stop offset="50%" stop-color="#003D6B" />
+      <stop offset="100%" stop-color="#001A30" />
+    </linearGradient>
+    <radialGradient id="glowCta" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#00A878" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#005BAC" stop-opacity="0" />
+    </radialGradient>
+    <filter id="textGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="12" flood-color="#00A878" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="url(#ctaBg)" />
+
+  
+  <rect width="1280" height="720" fill="url(#glowCta)" />
+
+  
+  <circle cx="200" cy="150" r="120" fill="#FFFFFF" fill-opacity="0.03" />
+  <circle cx="1080" cy="600" r="150" fill="#00A878" fill-opacity="0.05" />
+  <circle cx="640" cy="360" r="250" fill="#FFFFFF" fill-opacity="0.02" />
+
+  
+  <path fill="#00A878" d="M62,60 H158 A2,2 0 0 1 160,62 V62 A2,2 0 0 1 158,64 H62 A2,2 0 0 1 60,62 V62 A2,2 0 0 1 62,60 Z" />
+
+  
+  <text x="640" y="220" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="64" font-weight="bold" fill="#FFFFFF" filter="url(#textGlow)">开启你的科研之旅</text>
+
+  
+  <text x="640" y="290" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" fill="#FFFFFF" fill-opacity="0.85">让每一个充满好奇心的年轻人，找到属于自己的科学答案</text>
+
+  
+  <path fill="#FFFFFF" fill-opacity="0.2" d="M491,330 H789 A1,1 0 0 1 790,331 V331 A1,1 0 0 1 789,332 H491 A1,1 0 0 1 490,331 V331 A1,1 0 0 1 491,330 Z" />
+
+  
+  
+  <g>
+    <path fill="#FFFFFF" fill-opacity="0.1" d="M292,380 H508 A12,12 0 0 1 520,392 V468 A12,12 0 0 1 508,480 H292 A12,12 0 0 1 280,468 V392 A12,12 0 0 1 292,380 Z" />
+    <path stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1" fill="none" d="M292,380 H508 A12,12 0 0 1 520,392 V468 A12,12 0 0 1 508,480 H292 A12,12 0 0 1 280,468 V392 A12,12 0 0 1 292,380 Z" />
+    <text x="400" y="420" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="32">🌟</text>
+    <text x="400" y="455" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#FFFFFF">初中生 · 高中生 · 国际学校学生</text>
+  </g>
+
+  
+  <g>
+    <path fill="#FFFFFF" fill-opacity="0.1" d="M772,380 H988 A12,12 0 0 1 1000,392 V468 A12,12 0 0 1 988,480 H772 A12,12 0 0 1 760,468 V392 A12,12 0 0 1 772,380 Z" />
+    <path stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1" fill="none" d="M772,380 H988 A12,12 0 0 1 1000,392 V468 A12,12 0 0 1 988,480 H772 A12,12 0 0 1 760,468 V392 A12,12 0 0 1 772,380 Z" />
+    <text x="880" y="420" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="32">📍</text>
+    <text x="880" y="455" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#FFFFFF">深圳华大基因总部</text>
+  </g>
+
+  
+  <path fill="#00A878" d="M520,520 H760 A30,30 0 0 1 790,550 V550 A30,30 0 0 1 760,580 H520 A30,30 0 0 1 490,550 V550 A30,30 0 0 1 520,520 Z" />
+  <text x="640" y="558" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF">📩 立即咨询</text>
+
+  
+  <text x="640" y="620" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#FFFFFF" fill-opacity="0.6">联系华大教育中心，了解更多项目详情</text>
+
+  
+  <rect x="0" y="680" width="1280" height="40" fill="#001A30" fill-opacity="0.5" />
+  <path fill="#00A878" d="M61.50,690 H138.50 A1.50,1.50 0 0 1 140,691.50 V691.50 A1.50,1.50 0 0 1 138.50,693 H61.50 A1.50,1.50 0 0 1 60,691.50 V691.50 A1.50,1.50 0 0 1 61.50,690 Z" />
+  <text x="640" y="704" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#FFFFFF" fill-opacity="0.5">华大教育中心</text>
+
+  
+  <text x="1220" y="700" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#FFFFFF" fill-opacity="0.4">08</text>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bgGrad07" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0F7FF"/>
+    </linearGradient>
+    <linearGradient id="accentGrad07" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#005BAC"/>
+      <stop offset="100%" stop-color="#00A878"/>
+    </linearGradient>
+    <filter id="shadow07" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="12" flood-color="#005BAC" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="url(#bgGrad07)"/>
+
+  <!-- Left decorative block -->
+  <rect x="0" y="0" width="420" height="720" fill="#005BAC"/>
+  <rect x="0" y="0" width="420" height="720" fill="url(#accentGrad07)" fill-opacity="0.2"/>
+
+  <!-- Left content -->
+  <rect x="60" y="60" width="6" height="36" rx="3" fill="#FFFFFF"/>
+  <text x="80" y="90" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#FFFFFF" fill-opacity="0.8">WHY CHOOSE</text>
+  <text x="80" y="130" font-family="Microsoft YaHei, Arial, sans-serif" font-size="42" font-weight="bold" fill="#FFFFFF">为什么</text>
+  <text x="80" y="180" font-family="Microsoft YaHei, Arial, sans-serif" font-size="42" font-weight="bold" fill="#FFFFFF">选择华大</text>
+
+  <!-- Decorative circles on left -->
+  <circle cx="350" cy="600" r="100" fill="#FFFFFF" fill-opacity="0.05"/>
+  <circle cx="80" cy="650" r="60" fill="#FFFFFF" fill-opacity="0.05"/>
+
+  <!-- DNA decorative on left -->
+  <g stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="2" fill="none">
+    <circle cx="300" cy="300" r="8"/>
+    <circle cx="330" cy="350" r="6"/>
+    <circle cx="295" cy="400" r="10"/>
+    <circle cx="325" cy="450" r="7"/>
+    <circle cx="300" cy="500" r="9"/>
+  </g>
+
+  <!-- Right side content: 4 advantages -->
+  <!-- Advantage 1: 顶级科研平台 -->
+  <g filter="url(#shadow07)">
+    <rect x="480" y="100" width="740" height="120" rx="12" fill="#FFFFFF"/>
+    <rect x="480" y="100" width="6" height="120" rx="3" fill="#005BAC"/>
+    <text x="520" y="145" font-family="Microsoft YaHei, Arial, sans-serif" font-size="40">🏢</text>
+    <text x="590" y="145" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="bold" fill="#1A1A2E">顶级科研平台</text>
+    <text x="590" y="180" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280">华大基因全球领先的科研设施与技术平台</text>
+  </g>
+
+  <!-- Advantage 2: 顶尖师资团队 -->
+  <g filter="url(#shadow07)">
+    <rect x="480" y="240" width="740" height="120" rx="12" fill="#FFFFFF"/>
+    <rect x="480" y="240" width="6" height="120" rx="3" fill="#00A878"/>
+    <text x="520" y="285" font-family="Microsoft YaHei, Arial, sans-serif" font-size="40">👨‍🔬</text>
+    <text x="590" y="285" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="bold" fill="#1A1A2E">顶尖师资团队</text>
+    <text x="590" y="320" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280">来自华大的资深科学家与研究员亲自指导</text>
+  </g>
+
+  <!-- Advantage 3: 升学竞争力 -->
+  <g filter="url(#shadow07)">
+    <rect x="480" y="380" width="740" height="120" rx="12" fill="#FFFFFF"/>
+    <rect x="480" y="380" width="6" height="120" rx="3" fill="#005BAC"/>
+    <text x="520" y="425" font-family="Microsoft YaHei, Arial, sans-serif" font-size="40">🎓</text>
+    <text x="590" y="425" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="bold" fill="#1A1A2E">升学竞争力</text>
+    <text x="590" y="460" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280">帮助学生提升背景，增强国际名校申请优势</text>
+  </g>
+
+  <!-- Advantage 4: 国际认可度 -->
+  <g filter="url(#shadow07)">
+    <rect x="480" y="520" width="740" height="120" rx="12" fill="#FFFFFF"/>
+    <rect x="480" y="520" width="6" height="120" rx="3" fill="#7B2CBF"/>
+    <text x="520" y="565" font-family="Microsoft YaHei, Arial, sans-serif" font-size="40">🌐</text>
+    <text x="590" y="565" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="bold" fill="#1A1A2E">国际认可度</text>
+    <text x="590" y="600" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280">项目与成果获国际权威机构认证</text>
+  </g>
+
+  <!-- Page number -->
+  <text x="1220" y="700" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#9CA3AF">07</text>
+</svg>

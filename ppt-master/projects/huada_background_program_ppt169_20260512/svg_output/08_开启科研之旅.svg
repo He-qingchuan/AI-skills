@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="ctaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#005BAC"/>
+      <stop offset="50%" stop-color="#003D6B"/>
+      <stop offset="100%" stop-color="#001A30"/>
+    </linearGradient>
+    <radialGradient id="glowCta" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#00A878" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#005BAC" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="textGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="12" flood-color="#00A878" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="url(#ctaBg)"/>
+
+  <!-- Glow decoration -->
+  <rect width="1280" height="720" fill="url(#glowCta)"/>
+
+  <!-- Decorative circles -->
+  <circle cx="200" cy="150" r="120" fill="#FFFFFF" fill-opacity="0.03"/>
+  <circle cx="1080" cy="600" r="150" fill="#00A878" fill-opacity="0.05"/>
+  <circle cx="640" cy="360" r="250" fill="#FFFFFF" fill-opacity="0.02"/>
+
+  <!-- Top decorative line -->
+  <rect x="60" y="60" width="100" height="4" rx="2" fill="#00A878"/>
+
+  <!-- Main title -->
+  <text x="640" y="220" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="64" font-weight="bold" fill="#FFFFFF" filter="url(#textGlow)">开启你的科研之旅</text>
+
+  <!-- Tagline -->
+  <text x="640" y="290" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" fill="#FFFFFF" fill-opacity="0.85">让每一个充满好奇心的年轻人，找到属于自己的科学答案</text>
+
+  <!-- Divider -->
+  <rect x="490" y="330" width="300" height="2" rx="1" fill="#FFFFFF" fill-opacity="0.2"/>
+
+  <!-- Info cards -->
+  <!-- Card 1: 适合人群 -->
+  <g>
+    <rect x="280" y="380" width="240" height="100" rx="12" fill="#FFFFFF" fill-opacity="0.1"/>
+    <rect x="280" y="380" width="240" height="100" rx="12" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1" fill="none"/>
+    <text x="400" y="420" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="32">🌟</text>
+    <text x="400" y="455" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#FFFFFF">初中生 · 高中生 · 国际学校学生</text>
+  </g>
+
+  <!-- Card 2: 项目地点 -->
+  <g>
+    <rect x="760" y="380" width="240" height="100" rx="12" fill="#FFFFFF" fill-opacity="0.1"/>
+    <rect x="760" y="380" width="240" height="100" rx="12" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1" fill="none"/>
+    <text x="880" y="420" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="32">📍</text>
+    <text x="880" y="455" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#FFFFFF">深圳华大基因总部</text>
+  </g>
+
+  <!-- CTA button -->
+  <rect x="490" y="520" width="300" height="60" rx="30" fill="#00A878"/>
+  <text x="640" y="558" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF">📩 立即咨询</text>
+
+  <!-- Contact info -->
+  <text x="640" y="620" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#FFFFFF" fill-opacity="0.6">联系华大教育中心，了解更多项目详情</text>
+
+  <!-- Bottom bar -->
+  <rect x="0" y="680" width="1280" height="40" fill="#001A30" fill-opacity="0.5"/>
+  <rect x="60" y="690" width="80" height="3" rx="1.5" fill="#00A878"/>
+  <text x="640" y="704" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#FFFFFF" fill-opacity="0.5">华大教育中心</text>
+
+  <!-- Page number -->
+  <text x="1220" y="700" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#FFFFFF" fill-opacity="0.4">08</text>
+</svg>

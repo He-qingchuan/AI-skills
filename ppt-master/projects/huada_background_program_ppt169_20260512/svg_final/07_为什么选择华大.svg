@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bgGrad07" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F0F7FF" />
+    </linearGradient>
+    <linearGradient id="accentGrad07" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#005BAC" />
+      <stop offset="100%" stop-color="#00A878" />
+    </linearGradient>
+    <filter id="shadow07" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="12" flood-color="#005BAC" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="url(#bgGrad07)" />
+
+  
+  <rect x="0" y="0" width="420" height="720" fill="#005BAC" />
+  <rect x="0" y="0" width="420" height="720" fill="url(#accentGrad07)" fill-opacity="0.2" />
+
+  
+  <path fill="#FFFFFF" d="M63,60 H63 A3,3 0 0 1 66,63 V93 A3,3 0 0 1 63,96 H63 A3,3 0 0 1 60,93 V63 A3,3 0 0 1 63,60 Z" />
+  <text x="80" y="90" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#FFFFFF" fill-opacity="0.8">WHY CHOOSE</text>
+  <text x="80" y="130" font-family="Microsoft YaHei, Arial, sans-serif" font-size="42" font-weight="bold" fill="#FFFFFF">为什么</text>
+  <text x="80" y="180" font-family="Microsoft YaHei, Arial, sans-serif" font-size="42" font-weight="bold" fill="#FFFFFF">选择华大</text>
+
+  
+  <circle cx="350" cy="600" r="100" fill="#FFFFFF" fill-opacity="0.05" />
+  <circle cx="80" cy="650" r="60" fill="#FFFFFF" fill-opacity="0.05" />
+
+  
+  <g stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="2" fill="none">
+    <circle cx="300" cy="300" r="8" />
+    <circle cx="330" cy="350" r="6" />
+    <circle cx="295" cy="400" r="10" />
+    <circle cx="325" cy="450" r="7" />
+    <circle cx="300" cy="500" r="9" />
+  </g>
+
+  
+  
+  <g filter="url(#shadow07)">
+    <path fill="#FFFFFF" d="M492,100 H1208 A12,12 0 0 1 1220,112 V208 A12,12 0 0 1 1208,220 H492 A12,12 0 0 1 480,208 V112 A12,12 0 0 1 492,100 Z" />
+    <path fill="#005BAC" d="M483,100 H483 A3,3 0 0 1 486,103 V217 A3,3 0 0 1 483,220 H483 A3,3 0 0 1 480,217 V103 A3,3 0 0 1 483,100 Z" />
+    <text x="520" y="145" font-family="Microsoft YaHei, Arial, sans-serif" font-size="40">🏢</text>
+    <text x="590" y="145" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="bold" fill="#1A1A2E">顶级科研平台</text>
+    <text x="590" y="180" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280">华大基因全球领先的科研设施与技术平台</text>
+  </g>
+
+  
+  <g filter="url(#shadow07)">
+    <path fill="#FFFFFF" d="M492,240 H1208 A12,12 0 0 1 1220,252 V348 A12,12 0 0 1 1208,360 H492 A12,12 0 0 1 480,348 V252 A12,12 0 0 1 492,240 Z" />
+    <path fill="#00A878" d="M483,240 H483 A3,3 0 0 1 486,243 V357 A3,3 0 0 1 483,360 H483 A3,3 0 0 1 480,357 V243 A3,3 0 0 1 483,240 Z" />
+    <text x="520" y="285" font-family="Microsoft YaHei, Arial, sans-serif" font-size="40">👨‍🔬</text>
+    <text x="590" y="285" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="bold" fill="#1A1A2E">顶尖师资团队</text>
+    <text x="590" y="320" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280">来自华大的资深科学家与研究员亲自指导</text>
+  </g>
+
+  
+  <g filter="url(#shadow07)">
+    <path fill="#FFFFFF" d="M492,380 H1208 A12,12 0 0 1 1220,392 V488 A12,12 0 0 1 1208,500 H492 A12,12 0 0 1 480,488 V392 A12,12 0 0 1 492,380 Z" />
+    <path fill="#005BAC" d="M483,380 H483 A3,3 0 0 1 486,383 V497 A3,3 0 0 1 483,500 H483 A3,3 0 0 1 480,497 V383 A3,3 0 0 1 483,380 Z" />
+    <text x="520" y="425" font-family="Microsoft YaHei, Arial, sans-serif" font-size="40">🎓</text>
+    <text x="590" y="425" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="bold" fill="#1A1A2E">升学竞争力</text>
+    <text x="590" y="460" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280">帮助学生提升背景，增强国际名校申请优势</text>
+  </g>
+
+  
+  <g filter="url(#shadow07)">
+    <path fill="#FFFFFF" d="M492,520 H1208 A12,12 0 0 1 1220,532 V628 A12,12 0 0 1 1208,640 H492 A12,12 0 0 1 480,628 V532 A12,12 0 0 1 492,520 Z" />
+    <path fill="#7B2CBF" d="M483,520 H483 A3,3 0 0 1 486,523 V637 A3,3 0 0 1 483,640 H483 A3,3 0 0 1 480,637 V523 A3,3 0 0 1 483,520 Z" />
+    <text x="520" y="565" font-family="Microsoft YaHei, Arial, sans-serif" font-size="40">🌐</text>
+    <text x="590" y="565" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="bold" fill="#1A1A2E">国际认可度</text>
+    <text x="590" y="600" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280">项目与成果获国际权威机构认证</text>
+  </g>
+
+  
+  <text x="1220" y="700" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#9CA3AF">07</text>
+</svg>

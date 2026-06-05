@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bgGrad06" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F0F7FF" />
+    </linearGradient>
+    <linearGradient id="topBar06" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#005BAC" />
+      <stop offset="50%" stop-color="#00A878" />
+      <stop offset="100%" stop-color="#7B2CBF" />
+    </linearGradient>
+    <filter id="shadow06" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#005BAC" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="url(#bgGrad06)" />
+
+  
+  <path fill="#005BAC" d="M63,40 H63 A3,3 0 0 1 66,43 V77 A3,3 0 0 1 63,80 H63 A3,3 0 0 1 60,77 V43 A3,3 0 0 1 63,40 Z" />
+  <text x="80" y="55" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#005BAC" font-weight="bold">MODULE 04</text>
+  <text x="80" y="80" font-family="Microsoft YaHei, Arial, sans-serif" font-size="28" font-weight="bold" fill="#1A1A2E">定制化科研项目</text>
+
+  
+  <path fill="#005BAC" d="M1138,40 H1202 A18,18 0 0 1 1220,58 V58 A18,18 0 0 1 1202,76 H1138 A18,18 0 0 1 1120,58 V58 A18,18 0 0 1 1138,40 Z" />
+  <text x="1170" y="64" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">04</text>
+
+  
+  <path fill="url(#topBar06)" d="M62,125 H1218 A2,2 0 0 1 1220,127 V127 A2,2 0 0 1 1218,129 H62 A2,2 0 0 1 60,127 V127 A2,2 0 0 1 62,125 Z" />
+
+  
+  
+  <g filter="url(#shadow06)">
+    <path fill="#FFFFFF" d="M76,155 H414 A16,16 0 0 1 430,171 V559 A16,16 0 0 1 414,575 H76 A16,16 0 0 1 60,559 V171 A16,16 0 0 1 76,155 Z" />
+    <path fill="#F0F7FF" d="M76,155 H414 A16,16 0 0 1 430,171 V269 A16,16 0 0 1 414,285 H76 A16,16 0 0 1 60,269 V171 A16,16 0 0 1 76,155 Z" />
+    <rect x="60" y="265" width="370" height="20" fill="#FFFFFF" />
+    <text x="245" y="225" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="56">🎓</text>
+    <text x="100" y="310" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1A1A2E">一对一导师制</text>
+    <path fill="#005BAC" d="M101.50,335 H158.50 A1.50,1.50 0 0 1 160,336.50 V336.50 A1.50,1.50 0 0 1 158.50,338 H101.50 A1.50,1.50 0 0 1 100,336.50 V336.50 A1.50,1.50 0 0 1 101.50,335 Z" />
+    <text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="100" y="370">华大顶级科学家亲自指导</text><text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="100" y="394">个性化教学与课题规划</text><text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="100" y="418">深度学术交流与反馈</text></g>
+
+  
+  <g filter="url(#shadow06)">
+    <path fill="#FFFFFF" d="M471,155 H809 A16,16 0 0 1 825,171 V559 A16,16 0 0 1 809,575 H471 A16,16 0 0 1 455,559 V171 A16,16 0 0 1 471,155 Z" />
+    <path fill="#F0F7FF" d="M471,155 H809 A16,16 0 0 1 825,171 V269 A16,16 0 0 1 809,285 H471 A16,16 0 0 1 455,269 V171 A16,16 0 0 1 471,155 Z" />
+    <rect x="455" y="265" width="370" height="20" fill="#FFFFFF" />
+    <text x="640" y="225" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="56">🔍</text>
+    <text x="495" y="310" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1A1A2E">个性化课题</text>
+    <path fill="#00A878" d="M496.50,335 H553.50 A1.50,1.50 0 0 1 555,336.50 V336.50 A1.50,1.50 0 0 1 553.50,338 H496.50 A1.50,1.50 0 0 1 495,336.50 V336.50 A1.50,1.50 0 0 1 496.50,335 Z" />
+    <text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="495" y="370">根据兴趣与目标定制方向</text><text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="495" y="394">灵活调整课题难度与深度</text><text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="495" y="418">匹配最适合的研究路径</text></g>
+
+  
+  <g filter="url(#shadow06)">
+    <path fill="#FFFFFF" d="M866,155 H1204 A16,16 0 0 1 1220,171 V559 A16,16 0 0 1 1204,575 H866 A16,16 0 0 1 850,559 V171 A16,16 0 0 1 866,155 Z" />
+    <path fill="#F5F0FF" d="M866,155 H1204 A16,16 0 0 1 1220,171 V269 A16,16 0 0 1 1204,285 H866 A16,16 0 0 1 850,269 V171 A16,16 0 0 1 866,155 Z" />
+    <rect x="850" y="265" width="370" height="20" fill="#FFFFFF" />
+    <text x="1035" y="225" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="56">📝</text>
+    <text x="890" y="310" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1A1A2E">完整学术成果</text>
+    <path fill="#7B2CBF" d="M891.50,335 H948.50 A1.50,1.50 0 0 1 950,336.50 V336.50 A1.50,1.50 0 0 1 948.50,338 H891.50 A1.50,1.50 0 0 1 890,336.50 V336.50 A1.50,1.50 0 0 1 891.50,335 Z" />
+    <text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="890" y="370">输出高质量学术论文</text><text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="890" y="394">完成完整的研究报告</text><text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="890" y="418">积累可验证的科研成果</text></g>
+
+  
+  <text x="640" y="620" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280">为每一位学生量身定制属于自己的科研之路</text>
+
+  
+  <text x="1220" y="700" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#9CA3AF">06</text>
+</svg>

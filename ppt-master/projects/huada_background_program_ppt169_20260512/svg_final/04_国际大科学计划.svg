@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bgGrad04" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F0F7FF" />
+    </linearGradient>
+    <linearGradient id="cardGrad04" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00A878" />
+      <stop offset="100%" stop-color="#00C49A" />
+    </linearGradient>
+    <filter id="shadow04" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#00A878" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="url(#bgGrad04)" />
+
+  
+  <path fill="#00A878" d="M63,40 H63 A3,3 0 0 1 66,43 V77 A3,3 0 0 1 63,80 H63 A3,3 0 0 1 60,77 V43 A3,3 0 0 1 63,40 Z" />
+  <text x="80" y="55" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#00A878" font-weight="bold">MODULE 02</text>
+  <text x="80" y="80" font-family="Microsoft YaHei, Arial, sans-serif" font-size="28" font-weight="bold" fill="#1A1A2E">国际大科学计划青少年项目</text>
+
+  
+  <path fill="#00A878" d="M1138,40 H1202 A18,18 0 0 1 1220,58 V58 A18,18 0 0 1 1202,76 H1138 A18,18 0 0 1 1120,58 V58 A18,18 0 0 1 1138,40 Z" />
+  <text x="1170" y="64" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">02</text>
+
+  
+  
+  <g filter="url(#shadow04)">
+    <path fill="#FFFFFF" d="M76,130 H414 A16,16 0 0 1 430,146 V554 A16,16 0 0 1 414,570 H76 A16,16 0 0 1 60,554 V146 A16,16 0 0 1 76,130 Z" />
+    <path fill="#E8F8F3" d="M76,130 H414 A16,16 0 0 1 430,146 V254 A16,16 0 0 1 414,270 H76 A16,16 0 0 1 60,254 V146 A16,16 0 0 1 76,130 Z" />
+    <rect x="60" y="250" width="370" height="20" fill="#FFFFFF" />
+    <text x="245" y="200" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="56">🌍</text>
+    <text x="100" y="300" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1A1A2E">全球视野</text>
+    <path fill="#00A878" d="M101.50,325 H158.50 A1.50,1.50 0 0 1 160,326.50 V326.50 A1.50,1.50 0 0 1 158.50,328 H101.50 A1.50,1.50 0 0 1 100,326.50 V326.50 A1.50,1.50 0 0 1 101.50,325 Z" />
+    <text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="100" y="360">参与国际级科研合作项目</text><text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="100" y="384">接触全球顶尖科研资源</text><text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="100" y="408">拓展国际人脉网络</text><rect x="60" y="550" width="370" height="20" fill="#00A878" fill-opacity="0.08" />
+  </g>
+
+  
+  <g filter="url(#shadow04)">
+    <path fill="#FFFFFF" d="M471,130 H809 A16,16 0 0 1 825,146 V554 A16,16 0 0 1 809,570 H471 A16,16 0 0 1 455,554 V146 A16,16 0 0 1 471,130 Z" />
+    <path fill="#E8F8F3" d="M471,130 H809 A16,16 0 0 1 825,146 V254 A16,16 0 0 1 809,270 H471 A16,16 0 0 1 455,254 V146 A16,16 0 0 1 471,130 Z" />
+    <rect x="455" y="250" width="370" height="20" fill="#FFFFFF" />
+    <text x="640" y="200" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="56">🤝</text>
+    <text x="495" y="300" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1A1A2E">跨文化交流</text>
+    <path fill="#00A878" d="M496.50,325 H553.50 A1.50,1.50 0 0 1 555,326.50 V326.50 A1.50,1.50 0 0 1 553.50,328 H496.50 A1.50,1.50 0 0 1 495,326.50 V326.50 A1.50,1.50 0 0 1 496.50,325 Z" />
+    <text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="495" y="360">与全球青少年科学家共同探索</text><text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="495" y="384">提升跨文化沟通能力</text><text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="495" y="408">培养国际化思维方式</text><rect x="455" y="550" width="370" height="20" fill="#00A878" fill-opacity="0.08" />
+  </g>
+
+  
+  <g filter="url(#shadow04)">
+    <path fill="#FFFFFF" d="M866,130 H1204 A16,16 0 0 1 1220,146 V554 A16,16 0 0 1 1204,570 H866 A16,16 0 0 1 850,554 V146 A16,16 0 0 1 866,130 Z" />
+    <path fill="#E8F8F3" d="M866,130 H1204 A16,16 0 0 1 1220,146 V254 A16,16 0 0 1 1204,270 H866 A16,16 0 0 1 850,254 V146 A16,16 0 0 1 866,130 Z" />
+    <rect x="850" y="250" width="370" height="20" fill="#FFFFFF" />
+    <text x="1035" y="200" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="56">🧬</text>
+    <text x="890" y="300" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1A1A2E">前沿课题</text>
+    <path fill="#00A878" d="M891.50,325 H948.50 A1.50,1.50 0 0 1 950,326.50 V326.50 A1.50,1.50 0 0 1 948.50,328 H891.50 A1.50,1.50 0 0 1 890,326.50 V326.50 A1.50,1.50 0 0 1 891.50,325 Z" />
+    <text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="890" y="360">接触生命科学前沿领域</text><text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="890" y="384">参与环境科学等热点研究</text><text font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#6B7280" x="890" y="408">站在科学发展的前沿</text><rect x="850" y="550" width="370" height="20" fill="#00A878" fill-opacity="0.08" />
+  </g>
+
+  
+  <text x="1220" y="700" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#9CA3AF">04</text>
+</svg>

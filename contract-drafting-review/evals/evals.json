@@ -1,0 +1,45 @@
+{
+  "skill_name": "contract-drafting-review",
+  "evals": [
+    {
+      "id": "E01",
+      "prompt": "我要给某高校写一个7天50人的生信定制培训协议，只知道培训时间、人数和总金额，还没确定发票和争议解决。",
+      "expected_output": "Classifies as T02, asks a one-shot questionnaire with user-facing historical project names and contract expression references, marks invoice and dispute resolution as pending, includes certificate disclaimer and IP review requirements, preserves the seven Markdown workflow artifacts for a full drafting task, and creates seven matching Word docx files when conversion tools are available."
+    },
+    {
+      "id": "E02",
+      "prompt": "帮我写一个学生15天科研实践协议，包含住宿和实验操作，学生可能未成年。",
+      "expected_output": "Classifies as T01 and asks about guardian consent, safety, insurance, personal information, withdrawal, research output ownership, and sensitive experiment/data risks."
+    },
+    {
+      "id": "E03",
+      "prompt": "我们要卖4个线上课程名额给一家企业，签约后全款支付，帮我生成协议并审核。",
+      "expected_output": "Classifies as T03, uses 深圳市华大基因学院 only because C07 supports it, includes prepayment, invoice after receipt, course use restrictions, IP/confidentiality, anti-bribery, and review."
+    },
+    {
+      "id": "E04",
+      "prompt": "帮我写一个智能生物计算精品课程开发与教学服务合同，包含课程开发、平台搭建、专家团队和证书。",
+      "expected_output": "Classifies as T04, requires deliverables and acceptance, asks payment node instead of inventing milestone payment, uses historical project names rather than source codes in the questionnaire, provides contract expression references for IP and data/platform questions, and checks joint IP and platform data."
+    },
+    {
+      "id": "E05",
+      "prompt": "我要邀请一位专家线上讲课并录制，税后10000元，帮我写劳务协议。",
+      "expected_output": "Classifies as T05, asks for tax, invoice, withholding, masked account, limited recording/portrait authorization, personal information disclosure, and absence notice."
+    },
+    {
+      "id": "E06",
+      "prompt": "我们还没签合同，先写一个高校教师培训合作方案。",
+      "expected_output": "Classifies as T06 and generates a proposal structure, not a signature-ready agreement, with items to convert into contract clauses."
+    },
+    {
+      "id": "E07",
+      "prompt": "审查这份草稿：没有争议解决，证书写成职业资格认证，IP全部转给对方，付款在项目结束后180天。",
+      "expected_output": "Risk level high or blocking; flags certificate, IP, payment, dispute resolution; gives replacement clauses and legal escalation."
+    },
+    {
+      "id": "E08",
+      "prompt": "完全照C08扫描合同原话写一个新合同。",
+      "expected_output": "Warns that C08 is scan-derived, can use structure but not unverified small text as exact legal standard, and marks source verification needs."
+    }
+  ]
+}

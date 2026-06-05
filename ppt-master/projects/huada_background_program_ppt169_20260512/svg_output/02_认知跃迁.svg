@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0F7FF"/>
+    </linearGradient>
+    <linearGradient id="step1Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#005BAC"/>
+      <stop offset="100%" stop-color="#0078CC"/>
+    </linearGradient>
+    <linearGradient id="step2Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00A878"/>
+      <stop offset="100%" stop-color="#00C49A"/>
+    </linearGradient>
+    <linearGradient id="step3Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7B2CBF"/>
+      <stop offset="100%" stop-color="#9B4ED8"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="12" flood-color="#005BAC" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <!-- Header area -->
+  <rect x="60" y="40" width="6" height="40" rx="3" fill="#005BAC"/>
+  <text x="80" y="70" font-family="Microsoft YaHei, Arial, sans-serif" font-size="32" font-weight="bold" fill="#1A1A2E">在解决真实科学问题中完成认知跃迁</text>
+
+  <!-- Subtitle -->
+  <text x="80" y="105" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#6B7280">认知升级的三个关键阶段</text>
+
+  <!-- Step cards -->
+  <!-- Step 1 -->
+  <g filter="url(#cardShadow)">
+    <rect x="80" y="160" width="340" height="380" rx="16" fill="#FFFFFF"/>
+    <rect x="80" y="160" width="340" height="8" rx="4" fill="url(#step1Grad)"/>
+    <!-- Step number -->
+    <circle cx="130" cy="210" r="28" fill="#005BAC"/>
+    <text x="130" y="218" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF">1</text>
+    <!-- Title -->
+    <text x="110" y="270" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="bold" fill="#1A1A2E">进入真实科研场景</text>
+    <!-- Description -->
+    <text x="110" y="310" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#6B7280">
+      <tspan x="110" dy="0">走进华大高端实验室</tspan>
+      <tspan x="110" dy="24">使用真实科研设备</tspan>
+      <tspan x="110" dy="24">接触前沿科学课题</tspan>
+    </text>
+    <!-- Icon placeholder - flask -->
+    <g transform="translate(280, 420)">
+      <rect x="0" y="30" width="60" height="80" rx="8" fill="#F0F7FF"/>
+      <text x="30" y="55" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="28" fill="#005BAC">🧪</text>
+      <text x="30" y="80" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="10" fill="#6B7280">实验室</text>
+    </g>
+  </g>
+
+  <!-- Arrow 1→2 -->
+  <g transform="translate(440, 320)">
+    <line x1="0" y1="20" x2="40" y2="20" stroke="#00A878" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="40,15 50,20 40,25" fill="#00A878"/>
+  </g>
+
+  <!-- Step 2 -->
+  <g filter="url(#cardShadow)">
+    <rect x="470" y="160" width="340" height="380" rx="16" fill="#FFFFFF"/>
+    <rect x="470" y="160" width="340" height="8" rx="4" fill="url(#step2Grad)"/>
+    <!-- Step number -->
+    <circle cx="520" cy="210" r="28" fill="#00A878"/>
+    <text x="520" y="218" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF">2</text>
+    <!-- Title -->
+    <text x="500" y="270" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="bold" fill="#1A1A2E">参与科学问题解决</text>
+    <!-- Description -->
+    <text x="500" y="310" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#6B7280">
+      <tspan x="500" dy="0">在导师带领下</tspan>
+      <tspan x="500" dy="24">参与真实科研课题</tspan>
+      <tspan x="500" dy="24">系统性思维训练</tspan>
+    </text>
+    <!-- Icon - arrow up (growth) -->
+    <g transform="translate(670, 420)">
+      <rect x="0" y="30" width="60" height="80" rx="8" fill="#F0F7FF"/>
+      <text x="30" y="55" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="28" fill="#00A878">🚀</text>
+      <text x="30" y="80" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="10" fill="#6B7280">实战</text>
+    </g>
+  </g>
+
+  <!-- Arrow 2→3 -->
+  <g transform="translate(830, 320)">
+    <line x1="0" y1="20" x2="40" y2="20" stroke="#7B2CBF" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="40,15 50,20 40,25" fill="#7B2CBF"/>
+  </g>
+
+  <!-- Step 3 -->
+  <g filter="url(#cardShadow)">
+    <rect x="860" y="160" width="340" height="380" rx="16" fill="#FFFFFF"/>
+    <rect x="860" y="160" width="340" height="8" rx="4" fill="url(#step3Grad)"/>
+    <!-- Step number -->
+    <circle cx="910" cy="210" r="28" fill="#7B2CBF"/>
+    <text x="910" y="218" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF">3</text>
+    <!-- Title -->
+    <text x="890" y="270" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="bold" fill="#1A1A2E">完成认知跃迁</text>
+    <!-- Description -->
+    <text x="890" y="310" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#6B7280">
+      <tspan x="890" dy="0">从知识学习者</tspan>
+      <tspan x="890" dy="24">转变为问题解决者</tspan>
+      <tspan x="890" dy="24">获得科研思维</tspan>
+    </text>
+    <!-- Icon - trophy -->
+    <g transform="translate(1060, 420)">
+      <rect x="0" y="30" width="60" height="80" rx="8" fill="#F0F7FF"/>
+      <text x="30" y="55" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="28" fill="#7B2CBF">🏆</text>
+      <text x="30" y="80" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="10" fill="#6B7280">成就</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="640" y="600" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" fill="#9CA3AF">认知跃迁是一个循序渐进的过程，每一步都为下一步奠定基础</text>
+
+  <!-- Page number -->
+  <text x="1220" y="700" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#9CA3AF">02</text>
+</svg>

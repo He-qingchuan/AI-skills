@@ -1,0 +1,20 @@
+{
+  "skill_name": "wechat-html-layout",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "根据一个 Markdown 科普活动稿，生成微信公众号 HTML 初版。要求不是课程宣传，默认参考模板，生成 A 版和 VERSION_LOG.md。",
+      "expected_output": "A 版 HTML 使用 750px、白底、蓝色基底、少量辅助色；模块体现活动信息关系；VERSION_LOG.md 记录 A 版。"
+    },
+    {
+      "id": 2,
+      "prompt": "基于 A 版，只修改模块 04 的参与方式文案，其他地方不要动，生成 B 版。",
+      "expected_output": "B 版只改模块 04，A/B 差异检查局限在指定范围，并更新 VERSION_LOG.md。"
+    },
+    {
+      "id": 3,
+      "prompt": "用户反馈某模块颜色不协调且布局像卡片堆叠，先提出优化方案。",
+      "expected_output": "方案明确调用 frontend-design 处理颜色，调用 ui-ux-pro-max 处理布局和信息结构；未获得用户确认前不直接改文件。"
+    }
+  ]
+}

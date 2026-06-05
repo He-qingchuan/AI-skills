@@ -1,0 +1,29 @@
+{
+  "skill_name": "starfield-course-html",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "把这个 Markdown 课程逐字稿做成星空动态 HTML 课件，并导出 MP4。逐字稿包含一个封面、一个概念页、一个三选一情景题和一个总结页。",
+      "expected_output": "生成命名明确的 HTML、分段语音结构、默认使用 Chinese (Mandarin)_Gentleman 等固定 MMX 男声参数，保留默认星空背景和小火车进度条，并使用统一时间轴导出 MP4。页面设计要参考模板高级感，并可结合 frontend-design 与 ui-ux-pro-max 的审美判断。情景题在提问段不得提前暴露正确答案，答案揭晓必须单独成段并同步触发动效。默认加入低音量背景音乐，导出前让用户确认音乐和音量。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我给你一个 Word 文档和图片素材文件夹，请转换成星空课程 HTML。Word 里有标题、表格、图片和逐字稿。",
+      "expected_output": "先将 Word 转成中间 Markdown，提取图片，再按课程逻辑重组页面，保留模板背景、Logo、小火车和导出机制。若存在附录、法规或参考文献，应完整展示条目和链接，采用附录区开头统一导览、后续全部静默 2 秒快速展示和高密度表格/清单排版。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "默认星空背景我不满意，我想换成深海生命科学主题，但 Logo、小火车和课程播放方式不要变。",
+      "expected_output": "先确认这是自定义背景主题而不是重做模板。只替换 assets/background.html 及其直接依赖资源，调用 frontend-design 与 ui-ux-pro-max 辅助背景审美；主 HTML、Logo、.chrome、.progress、.train-head、小火车生成和更新逻辑、slideSegments、window.__deckExport、背景音乐配置和 MP4 导出脚本必须沿用默认母版。新背景必须实现 window.__backgroundExport.seek(time)，导出模式按绝对时间 time 渲染，不依赖真实浏览器时间。验收时要检查普通模式背景可见、?export=1 下 __deckExport 和 __backgroundExport.seek 就绪、小火车源码与模板一致、背景音乐仍可导出混音、抽帧不是黑屏/白屏。"
+      ,"files": []
+    },
+    {
+      "id": 4,
+      "prompt": "用默认星空模板做一节课，但我希望你先生成 HTML 给我审，满意后再导出 MP4。附录很多，里面有法规链接和参考文献。",
+      "expected_output": "复制最终母版，保留默认背景、Logo、.chrome、小火车、默认背景音乐和统一时间轴。生成 HTML、分段讲稿、分段语音和附录完整性检查后暂停，请用户审看 HTML、背景音乐和音量；附录只在开头一段总导览，后续静默约 2 秒快速展示，所有条目和链接完整显示。用户确认后才使用 Playwright + FFmpeg 时间轴方案导出 MP4。",
+      "files": []
+    }
+  ]
+}

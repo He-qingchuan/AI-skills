@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>墨韵流光 主题预览</title>
+  <style>
+    * { box-sizing:border-box; }
+    html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#030909; color:#effff9; font-family:"Noto Sans SC","Microsoft YaHei",sans-serif; }
+    iframe { position:fixed; inset:0; width:100%; height:100%; border:0; }
+    .brand-logo { position:fixed; top:26px; right:34px; z-index:5; width:126px; height:58px; opacity:.86; animation:logoFloat 7.5s ease-in-out infinite, logoBreath 5.2s ease-in-out infinite; }
+    .brand-logo img { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 0 14px rgba(0,229,160,.34)); }
+    @keyframes logoFloat { 0%,100% { transform:translate3d(0,0,0); } 50% { transform:translate3d(4px,-5px,0); } }
+    @keyframes logoBreath { 0%,100% { opacity:.78; } 50% { opacity:1; } }
+    .content { position:relative; z-index:2; width:min(1180px,84vw); margin:9vh auto 0; }
+    .kicker { color:#d8d0b1; font-size:18px; margin-bottom:14px; text-shadow:0 0 18px rgba(0,229,160,.22); }
+    h1 { margin:0; font-size:62px; line-height:1.06; max-width:960px; background:linear-gradient(112deg,#f4ecd2,#d8d0b1 38%,#6ea58e,#b99456); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    p { max-width:820px; color:rgba(229,223,198,.73); font-size:22px; line-height:1.55; }
+    .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:54px; max-width:1040px; }
+    .card { min-height:142px; padding:21px; border:1px solid rgba(216,208,177,.18); border-radius:14px; background:rgba(31,31,25,.18); backdrop-filter:blur(7px); box-shadow:0 0 34px rgba(0,0,0,.12); }
+    .card b { display:block; color:#d8d0b1; font-size:20px; margin-bottom:13px; }
+    .card span { color:rgba(229,223,198,.64); font-size:16px; line-height:1.45; }
+    .progress { --ratio:.43; position:fixed; z-index:3; left:38px; right:38px; bottom:24px; height:34px; border-radius:999px; background:rgba(4,10,13,.12); border:1px solid rgba(127,255,214,.14); backdrop-filter:blur(5px); }
+    .progress::before,.progress::after { content:""; position:absolute; left:18px; right:18px; top:50%; height:4px; border-radius:999px; transform:translateY(-50%); }
+    .progress::before { background:rgba(255,255,255,.09); } .progress::after { right:auto; width:calc(var(--ratio) * (100% - 36px)); background:linear-gradient(90deg,#00e5a0,#48d9ef); box-shadow:0 0 16px rgba(0,229,160,.36); }
+    .train-head { position:absolute; left:calc(18px + var(--ratio) * (100% - 36px)); top:50%; width:42px; height:22px; transform:translate(-50%,-77%); filter:drop-shadow(0 0 12px rgba(0,229,160,.46)); pointer-events:none; z-index:4; }
+    .train-head::before { content:""; position:absolute; left:6px; bottom:6px; width:29px; height:12px; border:1px solid rgba(72,217,239,.75); border-radius:3px 8px 4px 3px; background:linear-gradient(90deg,rgba(0,229,160,.92),rgba(72,217,239,.72)),radial-gradient(circle at 82% 35%,rgba(255,255,255,.90),transparent 22%); box-shadow:inset 0 1px 0 rgba(255,255,255,.62); }
+    .train-head::after { content:""; position:absolute; left:2px; bottom:3px; width:35px; height:5px; border-radius:999px; background:radial-gradient(circle at 8px 50%,rgba(239,255,249,.96) 0 2px,transparent 2.4px),radial-gradient(circle at 25px 50%,rgba(239,255,249,.96) 0 2px,transparent 2.4px),linear-gradient(90deg,rgba(0,229,160,.16),rgba(72,217,239,.28)); }
+  </style>
+</head>
+<body>
+  <iframe src="background.html" aria-hidden="true"></iframe>
+  <div class="brand-logo" aria-label="华大教育"><img src="../assets/华大logo1.png" alt="华大教育"></div>
+  <main class="content">
+    <div class="kicker">Background Theme / 墨韵流光</div>
+    <h1>墨韵流光课程背景</h1>
+    <p>暗宣纸上的克制人文空间：远山、墨痕晕染、纸纹、细金线和淡印记。</p>
+    <section class="cards">
+      <div class="card"><b>场景元素</b><span>warm paper field、distant ink mountains、ink diffusion、thin gold lines、subtle seal</span></div>
+      <div class="card"><b>课程兼容</b><span>背景负责气质和空间，内容层、小火车、Logo 与播放母版保持稳定。</span></div>
+      <div class="card"><b>导出稳定</b><span>背景按 seek(time) 绝对时间渲染，适配后续 MP4 统一时间轴。</span></div>
+    </section>
+  </main>
+  <div class="progress"><i class="train-head" aria-hidden="true"></i></div>
+</body>
+</html>
