@@ -11,6 +11,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Nested git repos (skills are tracked by parent repo)
+**/.git/
+
 # Temp files
 *.tmp
 *.log
